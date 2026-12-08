@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Bird | Mini Jogos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header><a href="../../index.html" class="back">← Voltar</a><span class="tag">MINI JOGOS</span></header>
+    <section class="intro"><p class="eyebrow">DESAFIO DE REFLEXO</p><h1>Flappy <span>Bird</span></h1><p>Toque, clique ou aperte espaço para voar.</p></section>
+    <section class="board">
+      <div class="hud"><div><small>PONTUAÇÃO</small><strong id="score">0</strong></div><div><small>RECORDE</small><strong id="best">0</strong></div></div>
+      <canvas id="game" width="420" height="620" aria-label="Jogo Flappy Bird"></canvas>
+      <div class="overlay" id="overlay"><div class="bird-icon">🐤</div><h2 id="message">Pronto para voar?</h2><p id="hint">Desvie dos canos e faça pontos.</p><button id="start">JOGAR AGORA</button></div>
+    </section>
+    <p class="tip">Dica: cada cano atravessado vale 1 ponto.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
