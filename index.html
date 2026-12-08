@@ -29,6 +29,10 @@
           <span class="app-icon messages-icon">✉</span>
           <span>Mensagens</span>
         </button>
+        <button class="app-button" data-open="snake">
+          <span class="app-icon snake-app-icon">🐍</span>
+          <span>Cobrinha</span>
+        </button>
       </div>
       <div class="home-footer">Seu celular, do seu jeito.</div>
     </section>
@@ -100,8 +104,53 @@
       </div>
     </section>
 
+    <section id="snake-screen" class="screen snake-screen hidden">
+      <header class="snake-header">
+        <button class="back-button" data-home aria-label="Voltar">‹</button>
+        <div><span class="eyebrow">ARCADE DO CELULAR</span><h2>Snake Garden</h2></div>
+        <span class="snake-badge">🐍</span>
+      </header>
+      <div class="snake-content">
+        <div class="snake-intro">
+          <span class="snake-kicker">🍓 UM CLÁSSICO, SÓ QUE MAIS FOFO</span>
+          <p>Coma as frutinhas, cresça e não bata em si mesma!</p>
+        </div>
+        <div class="snake-stats">
+          <div class="snake-stat"><span>PONTOS</span><strong id="snake-score">000</strong></div>
+          <div class="snake-stat"><span>RECORDE</span><strong id="snake-best">000</strong></div>
+          <div class="snake-stat"><span>FRUTAS</span><strong id="snake-fruits">0 🍎</strong></div>
+        </div>
+        <div class="snake-board-wrap">
+          <canvas id="snake-canvas" width="320" height="320" aria-label="Tabuleiro do jogo da cobrinha"></canvas>
+          <div class="snake-overlay" id="snake-overlay">
+            <div class="snake-overlay-card">
+              <span class="overlay-emoji" id="snake-overlay-emoji">🌼</span>
+              <h3 id="snake-overlay-title">Bem-vinda ao jardim!</h3>
+              <p id="snake-overlay-text">Pegue as frutas e tente bater seu recorde.</p>
+              <button id="snake-start" class="snake-start">Jogar agora <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="snake-bottom">
+          <div class="snake-actions">
+            <button id="snake-pause" class="snake-secondary" disabled>Ⅱ Pausar</button>
+            <button id="snake-restart" class="snake-secondary">↻ Reiniciar</button>
+          </div>
+          <div class="dpad" aria-label="Controles direcionais">
+            <button class="dpad-up" data-direction="up" aria-label="Cima">▲</button>
+            <button class="dpad-left" data-direction="left" aria-label="Esquerda">◀</button>
+            <button class="dpad-down" data-direction="down" aria-label="Baixo">▼</button>
+            <button class="dpad-right" data-direction="right" aria-label="Direita">▶</button>
+            <span class="dpad-center">✿</span>
+          </div>
+          <p class="snake-hint">Use as setas, WASD ou deslize o dedo no tabuleiro.</p>
+        </div>
+      </div>
+    </section>
+
     <div class="navigation-bar"><span></span></div>
   </main>
   <script src="script.js"></script>
+  <script src="jogos/cobrinha/snake.js"></script>
 </body>
 </html>
