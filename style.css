@@ -240,3 +240,69 @@ body {
   .status-bar { padding-top: 12px; }
   .screen { height: calc(100% - 65px); }
 }
+
+
+/* Aplicativo Snake Garden */
+.snake-app-icon {
+  background: linear-gradient(145deg, #b7f7b0, #36b96b 60%, #16834b);
+  color: #073b27;
+  text-shadow: 0 2px 0 #ffffff66;
+}
+.snake-screen {
+  background: #f4faef;
+  color: #183b2c;
+  overflow-y: auto;
+}
+.snake-header {
+  min-height: 66px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fbfff8;
+  border-bottom: 1px solid #e2efdf;
+}
+.snake-header h2 { font-size: 19px; letter-spacing: -.5px; }
+.snake-header .back-button { color: #248653; }
+.eyebrow { display: block; color: #75a982; font-size: 8px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 3px; }
+.snake-badge { margin-left: auto; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 14px; background: #e4f7df; font-size: 22px; }
+.snake-content { padding: 15px 15px 18px; }
+.snake-intro { margin: 1px 2px 13px; }
+.snake-kicker { color: #5b9a69; font-size: 8px; font-weight: 900; letter-spacing: 1.1px; }
+.snake-intro p { margin-top: 5px; color: #688474; font-size: 11px; line-height: 1.4; }
+.snake-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-bottom: 12px; }
+.snake-stat { min-width: 0; padding: 9px 8px; border: 1px solid #e0edda; border-radius: 13px; background: #fff; box-shadow: 0 3px 10px #315b3010; }
+.snake-stat span { display: block; color: #8aa393; font-size: 7px; font-weight: 900; letter-spacing: 1px; }
+.snake-stat strong { display: block; margin-top: 4px; color: #236c43; font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.snake-stat:last-child strong { font-size: 14px; }
+.snake-board-wrap { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 1; padding: 7px; border-radius: 20px; background: linear-gradient(145deg, #c8edbd, #8dcf91); box-shadow: 0 8px 20px #285d3020, inset 0 1px 0 #ffffffaa; }
+#snake-canvas { display: block; width: 100%; height: 100%; border-radius: 14px; background: #eaf7df; touch-action: none; }
+.snake-overlay { position: absolute; inset: 7px; display: grid; place-items: center; padding: 18px; border-radius: 14px; background: #163c2dbb; backdrop-filter: blur(4px); }
+.snake-overlay.is-hidden { display: none; }
+.snake-overlay-card { width: 100%; max-width: 230px; padding: 17px 15px; text-align: center; border: 1px solid #ffffff8c; border-radius: 19px; background: #fbfff4f2; box-shadow: 0 10px 30px #0d2d1e40; }
+.overlay-emoji { display: block; margin-bottom: 7px; font-size: 34px; }
+.snake-overlay-card h3 { color: #24583b; font-size: 17px; }
+.snake-overlay-card p { margin: 7px 0 13px; color: #6b8874; font-size: 10px; line-height: 1.5; }
+.snake-start { width: 100%; padding: 11px 13px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #47bd73, #218c55); color: white; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px #25894c35; }
+.snake-start span { margin-left: 7px; font-size: 16px; }
+.snake-bottom { padding-top: 12px; }
+.snake-actions { display: flex; gap: 8px; }
+.snake-secondary { flex: 1; padding: 9px; border: 1px solid #d9e9d4; border-radius: 11px; background: #fff; color: #39734d; font-size: 10px; font-weight: 800; cursor: pointer; }
+.snake-secondary:disabled { opacity: .45; cursor: not-allowed; }
+.dpad { position: relative; display: grid; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 34px); justify-content: center; gap: 4px; margin: 12px auto 7px; }
+.dpad button { border: 1px solid #cde5c8; border-radius: 10px; background: linear-gradient(145deg, #fff, #e9f6e4); color: #3a8b54; font-size: 12px; font-weight: 900; box-shadow: 0 2px 5px #315b3010; cursor: pointer; touch-action: manipulation; }
+.dpad button:active { transform: scale(.94); background: #d6f0d0; }
+.dpad-up { grid-column: 2; grid-row: 1; }
+.dpad-left { grid-column: 1; grid-row: 2; }
+.dpad-down { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.dpad-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #9bc99a; font-size: 10px; pointer-events: none; }
+.snake-hint { color: #8ba18f; text-align: center; font-size: 8px; }
+@media (max-height: 760px) {
+  .snake-content { padding-top: 9px; }
+  .snake-intro { margin-bottom: 8px; }
+  .snake-stats { margin-bottom: 8px; }
+  .snake-stat { padding: 6px 7px; }
+  .snake-bottom { padding-top: 8px; }
+  .dpad { margin-top: 7px; }
+}
