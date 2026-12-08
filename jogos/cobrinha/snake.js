@@ -164,7 +164,10 @@
       score += fruit.type.points;
       fruitCount++;
       fruit = randomFruit();
-      if (score > best) best = score;
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem(BEST_KEY, String(best)); } catch {}
+      }
       updateStats();
       stopTimer();
       timer = setInterval(step, Math.max(75, 145 - Math.floor(score / 50) * 5));
@@ -246,7 +249,8 @@
       running = false;
       stopTimer();
       pauseBtn.disabled = true;
-      pauseBtn.textContent = "Ⅱ Pausar";
+      pauseBtn.textContent = "▶ Continuar";
+      showOverlay("🌿", "Pausa no jardim", "Sua partida ficou pausada. Toque em continuar quando voltar.", "Continuar");
     });
   });
 
