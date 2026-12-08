@@ -9,97 +9,31 @@
 </head>
 <body>
   <main class="phone">
-    <div class="status-bar">
-      <span id="status-time">12:00</span>
-      <span>● ● ● ▰</span>
-    </div>
-
+    <div class="status-bar"><span id="status-time">12:00</span><span>● ● ● ▰</span></div>
     <section id="home-screen" class="screen home-screen">
-      <div class="home-heading">
-        <p id="home-date"></p>
-        <h1>Meu celular</h1>
-        <span>O que vamos fazer hoje?</span>
-      </div>
+      <div class="home-heading"><p id="home-date"></p><h1>Meu celular</h1><span>O que vamos fazer hoje?</span></div>
       <div class="app-grid">
-        <button class="app-button" data-open="calculator">
-          <span class="app-icon calculator-icon">＋</span>
-          <span>Calculadora</span>
-        </button>
-        <button class="app-button" data-open="messages">
-          <span class="app-icon messages-icon">✉</span>
-          <span>Mensagens</span>
-        </button>
+        <button class="app-button" data-open="calculator"><span class="app-icon calculator-icon">＋</span><span>Calculadora</span></button>
+        <button class="app-button" data-open="messages"><span class="app-icon messages-icon">✉</span><span>Mensagens</span></button>
+        <a class="app-button" href="jogos/index.html" style="text-decoration:none;color:inherit"><span class="app-icon" style="background:linear-gradient(135deg,#f4b75e,#e87945)">🎮</span><span>Jogos</span></a>
       </div>
       <div class="home-footer">Seu celular, do seu jeito.</div>
     </section>
-
     <section id="calculator-screen" class="screen app-screen hidden">
-      <header class="app-header">
-        <button class="back-button" data-home aria-label="Voltar">‹</button>
-        <h2>Calculadora</h2>
-      </header>
-      <div class="calculator">
-        <div class="calc-display">
-          <div id="calc-history"></div>
-          <output id="calc-result">0</output>
-        </div>
-        <div class="calc-keys">
-          <button class="key utility" data-action="clear">C</button>
-          <button class="key utility" data-action="delete">⌫</button>
-          <button class="key utility" data-value="%">%</button>
-          <button class="key operator" data-value="÷">÷</button>
-          <button class="key" data-value="7">7</button>
-          <button class="key" data-value="8">8</button>
-          <button class="key" data-value="9">9</button>
-          <button class="key operator" data-value="×">×</button>
-          <button class="key" data-value="4">4</button>
-          <button class="key" data-value="5">5</button>
-          <button class="key" data-value="6">6</button>
-          <button class="key operator" data-value="-">−</button>
-          <button class="key" data-value="1">1</button>
-          <button class="key" data-value="2">2</button>
-          <button class="key" data-value="3">3</button>
-          <button class="key operator" data-value="+">+</button>
-          <button class="key" data-value="0">0</button>
-          <button class="key" data-value=".">.</button>
-          <button class="key equal" data-action="calculate">=</button>
-        </div>
-      </div>
+      <header class="app-header"><button class="back-button" data-home aria-label="Voltar">‹</button><h2>Calculadora</h2></header>
+      <div class="calculator"><div class="calc-display"><div id="calc-history"></div><output id="calc-result">0</output></div><div class="calc-keys">
+        <button class="key utility" data-action="clear">C</button><button class="key utility" data-action="delete">⌫</button><button class="key utility" data-value="%">%</button><button class="key operator" data-value="÷">÷</button>
+        <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×">×</button>
+        <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="-">−</button>
+        <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+        <button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equal" data-action="calculate">=</button>
+      </div></div>
     </section>
-
     <section id="messages-screen" class="screen app-screen hidden">
-      <header class="app-header">
-        <button class="back-button" data-home aria-label="Voltar">‹</button>
-        <h2>Mensagens</h2>
-      </header>
-      <div class="chat-layout">
-        <aside class="chat-sidebar">
-          <div class="chat-title">
-            <h3>Conversas</h3>
-            <button id="new-chat" class="small-button">＋</button>
-          </div>
-          <button class="contact active" data-contact="geral">
-            <span class="avatar">G</span>
-            <span><strong>Chat geral</strong><small>Conversa pessoal</small></span>
-          </button>
-          <p class="local-note">As mensagens desta versão ficam salvas neste navegador.</p>
-        </aside>
-        <div class="chat-main">
-          <div class="chat-person">
-            <span class="avatar">G</span>
-            <span><strong>Chat geral</strong><small>Seu espaço de conversa</small></span>
-          </div>
-          <div id="chat-messages" class="chat-messages">
-            <div class="empty-chat">Suas mensagens aparecerão aqui.</div>
-          </div>
-          <form id="message-form" class="message-form">
-            <input id="message-input" type="text" placeholder="Escreva uma mensagem..." autocomplete="off" maxlength="500">
-            <button type="submit" aria-label="Enviar mensagem">➤</button>
-          </form>
-        </div>
-      </div>
+      <header class="app-header"><button class="back-button" data-home aria-label="Voltar">‹</button><h2>Mensagens</h2></header>
+      <div class="chat-layout"><aside class="chat-sidebar"><div class="chat-title"><h3>Conversas</h3><button id="new-chat" class="small-button">＋</button></div><button class="contact active" data-contact="geral"><span class="avatar">G</span><span><strong>Chat geral</strong><small>Conversa pessoal</small></span></button><p class="local-note">As mensagens desta versão ficam salvas neste navegador.</p></aside>
+      <div class="chat-main"><div class="chat-person"><span class="avatar">G</span><span><strong>Chat geral</strong><small>Seu espaço de conversa</small></span></div><div id="chat-messages" class="chat-messages"><div class="empty-chat">Suas mensagens aparecerão aqui.</div></div><form id="message-form" class="message-form"><input id="message-input" type="text" placeholder="Escreva uma mensagem..." autocomplete="off" maxlength="500"><button type="submit" aria-label="Enviar mensagem">➤</button></form></div></div>
     </section>
-
     <div class="navigation-bar"><span></span></div>
   </main>
   <script src="script.js"></script>
