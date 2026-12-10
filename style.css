@@ -70,10 +70,12 @@ body {
   display: flex;
   flex-direction: column;
 }
-.second-home-page {
-  align-items: center;
-  justify-content: center;
-}
+.second-home-page { align-items: stretch; justify-content: flex-start; }
+.second-heading { margin-top: 25px; }
+.second-page-message { margin: 30px auto 0; }
+.home-page .app-grid { margin-top: 42px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 94px; align-content: start; gap: 12px 10px; }
+.home-page .app-button { min-width: 0; min-height: 86px; justify-content: flex-start; padding: 4px 0; }
+.home-page .app-icon { flex: 0 0 62px; }
 .second-page-message { text-align: center; color: #dbeafe; }
 .second-page-message > span {
   width: 64px; height: 64px; margin: 0 auto 15px;
@@ -368,3 +370,10 @@ body {
   filter: drop-shadow(0 12px 18px #0006);
 }
 .app-drag-ghost .app-icon { transform: none; }
+
+/* Modo de organização semelhante ao da tela inicial de um smartphone */
+.app-button.is-being-dragged { opacity: .22; }
+.home-screen.is-editing .app-button:not(.is-being-dragged) { animation: app-wiggle .18s ease-in-out infinite alternate; }
+@keyframes app-wiggle { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
+.app-drag-ghost { z-index: 99999; }
+.home-page .app-grid.drag-target { outline: 1px dashed #dbeafe99; outline-offset: 5px; }
