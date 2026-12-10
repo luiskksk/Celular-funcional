@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Batidão — Música</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f7f7f7;font-family:'DM Sans',Arial,sans-serif;min-height:100vh;padding:24px}
+.app{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top a{color:#b7f36b;text-decoration:none;font-weight:800}.brand{font-size:13px;letter-spacing:3px;color:#b7f36b;font-weight:900}
+.hero{margin:42px 0 24px;padding:34px;border-radius:24px;background:linear-gradient(120deg,#244c31,#17251c 60%,#121212);position:relative;overflow:hidden}.hero:after{content:"♫";position:absolute;right:35px;top:-55px;font-size:240px;color:#b7f36b18}.eyebrow{font-size:10px;letter-spacing:3px;color:#b7f36b;font-weight:900}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.95;margin:10px 0}.hero h1 span{color:#b7f36b}.hero p{color:#d0dfd1;margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:start}.panel{background:#1b1b1b;border:1px solid #ffffff12;border-radius:20px;padding:20px}.panel h2{font-size:19px;margin:0 0 14px}.player{border-radius:15px;overflow:hidden;background:#111}.player iframe{display:block;width:100%;height:352px;border:0}.player-note{font-size:11px;color:#999;margin:10px 2px 0;line-height:1.5}.search{width:100%;padding:13px 15px;border-radius:12px;border:1px solid #393939;background:#111;color:#fff;font:inherit;outline:none;margin:0 0 13px}.search:focus{border-color:#b7f36b}.tracks{display:grid;gap:8px}.track{display:flex;align-items:center;gap:12px;padding:11px;border-radius:13px;background:#252525;border:1px solid transparent;transition:.18s}.track:hover{border-color:#526b3d;background:#2c2c2c}.number{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:#333;color:#b7f36b;font-weight:900;font-size:12px}.track-info{min-width:0;flex:1}.track-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track-info small{display:block;color:#aaa;font-size:11px;margin-top:3px}.track a{color:#b7f36b;text-decoration:none;font-size:11px;font-weight:900;white-space:nowrap}.track a:hover{text-decoration:underline}.empty{color:#999;font-size:13px;padding:20px;text-align:center}.footer{margin:20px 0;text-align:center;color:#777;font-size:10px}
+@media(max-width:760px){body{padding:14px}.grid{grid-template-columns:1fr}.hero{margin:25px 0 17px;padding:25px}.player iframe{height:352px}.panel{padding:15px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><a href="../index.html">← Voltar ao celular</a><span class="brand">BATIDÃO / PLAYER</span></header>
+<section class="hero"><div class="eyebrow">SOM BRASILEIRO • PLAYLIST</div><h1>BATIDÃO <span>BR</span></h1><p>Uma seleção de funk brasileiro para deixar tocando.</p></section>
+<section class="grid">
+<div class="panel"><h2>▶ Reproduzir playlist</h2>
+<div class="player"><iframe title="Playlist Funk Hits 2026 no Spotify" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXajcHa62WwUp?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<p class="player-note">A reprodução acontece pelo player oficial do Spotify. Dependendo da sua conta, o Spotify pode pedir login ou limitar a reprodução.</p>
+</div>
+<div class="panel"><h2>🎵 10 faixas selecionadas</h2><input class="search" id="filter" type="search" placeholder="Buscar música ou artista..." aria-label="Buscar música ou artista"><div class="tracks" id="tracks"></div></div>
+</section>
+<p class="footer">As músicas são reproduzidas por serviços oficiais. Nenhum arquivo protegido é armazenado neste projeto.</p>
+</main>
+<script>
+const songs=[
+["Super Fase","MC Marks, MC Robs, MC Livinho"],
+["Pra Não Esquecer de Mim","Aaron Modesto, MC Magal, MC Meno K"],
+["Se Saudade Sentir","MC Livinho, MC Pedrinho"],
+["Amo Minha Favela","DJ Japa NK, MC Meno K"],
+["Cuida do Pet","Oldilla, MC Iguinho CT, MC Willian"],
+["Relíquia do 2T","DJ Gu, MC Vine7, MC Tuto"],
+["Faz Parte de Mim","MC Tuto, DJ Oreia"],
+["De Quebra","Kako, DJ JR No Beat"],
+["Demagogia","MC Hariel, DJ Thi Marquez"],
+["Aconteceu de Novo","Jhow, Boschin, DJ Kayo Original"]
+];
+const list=document.getElementById("tracks"),filter=document.getElementById("filter");
+function render(){
+ const q=filter.value.trim().toLocaleLowerCase("pt-BR");
+ const visible=songs.filter(([name,artist])=>(name+" "+artist).toLocaleLowerCase("pt-BR").includes(q));
+ list.innerHTML="";
+ if(!visible.length){list.innerHTML='<div class="empty">Nenhuma faixa encontrada.</div>';return}
+ visible.forEach(([name,artist])=>{
+  const index=songs.findIndex(s=>s[0]===name);
+  const row=document.createElement("div");row.className="track";
+  const number=document.createElement("span");number.className="number";number.textContent=String(index+1).padStart(2,"0");
+  const info=document.createElement("span");info.className="track-info";
+  const title=document.createElement("b");title.textContent=name;
+  const subtitle=document.createElement("small");subtitle.textContent=artist;
+  info.append(title,subtitle);
+  const link=document.createElement("a");link.href="https://open.spotify.com/search/"+encodeURIComponent(name+" "+artist);link.target="_blank";link.rel="noopener noreferrer";link.textContent="OUVIR ↗";
+  row.append(number,info,link);list.append(row);
+ });
+}
+filter.addEventListener("input",render);render();
+</script></body></html>
