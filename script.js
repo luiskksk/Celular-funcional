@@ -8,6 +8,7 @@ const screens = {
 
 function openScreen(name) {
   Object.values(screens).forEach(screen => screen.classList.add("hidden"));
+  if (!screens[name]) { console.error("Tela não encontrada:", name); return; }
   screens[name].classList.remove("hidden");
 }
 
