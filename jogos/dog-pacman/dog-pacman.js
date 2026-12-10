@@ -1,80 +1,118 @@
 (() => {
-  const canvas = document.getElementById("dog-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const tile = 20;
-  const layout = [
-    "###############",
-    "#.............#",
-    "#.###.###.###.#",
-    "#o#...#...#...#",
-    "#.#.#.#.#.#.#.#",
-    "#...#...#...#.#",
-    "###.###.#.###.#",
-    "#.....#.#.....#",
-    "#.###... .###.#".replace(" ",""),
-    "#.....#.#.....#",
-    "#.###.#.#.###.#",
-    "#...#...#...#o#",
-    "#.#.#.###.#.#.#",
-    "#...#.....#...#",
-    "#.###.###.###.#",
-    "#.............#",
-    "###############"
+  const canvas=document.getElementById("dog-canvas");
+  if(!canvas) return;
+  const ctx=canvas.getContext("2d");
+  const tile=20, cols=15, rows=17;
+  const wallCells=[
+    [2,2],[3,2],[4,2],[6,2],[7,2],[8,2],[10,2],[11,2],[12,2],
+    [2,4],[4,4],[6,4],[8,4],[10,4],[12,4],
+    [2,6],[3,6],[4,6],[7,6],[10,6],[11,6],[12,6],
+    [4,8],[5,8],[6,8],[8,8],[9,8],[10,8],
+    [2,10],[4,10],[6,10],[8,10],[10,10],[12,10],
+    [2,12],[3,12],[4,12],[6,12],[7,12],[8,12],[10,12],[11,12],[12,12],
+    [2,14],[4,14],[6,14],[8,14],[10,14],[12,14]
   ];
-  const rows = layout.length, cols = layout[0].length;
-  let walls, bones, dog, cats, direction, nextDirection, score, running, timer, won, ended;
-  const scoreEl = document.getElementById("dog-score");
-  const bonesEl = document.getElementById("dog-bones");
-  const overlay = document.getElementById("dog-overlay");
-
-  function reset() {
-    walls = new Set(); bones = new Set();
-    layout.forEach((row,y) => [...row].forEach((cell,x) => {
-      if (cell === "#") walls.add(y*cols+x);
-      if (cell === "." || cell === "o") bones.add(y*cols+x);
-    }));
-    dog = {x:1,y:1};
-    cats = [{x:13,y:15},{x:13,y:1}];
-    direction = {x:0,y:0}; nextDirection = {x:0,y:0};
-    score = 0; won = false; ended = false; updateStats(); draw();
+  const walls=new Set();
+  for(let x=0;x<cols;x++){walls.add(x);walls.add((rows-1)*cols+x);}
+  for(let y=0;y<rows;y++){walls.add(y*cols);walls.add(y*cols+cols-1);}
+  wallCells.forEach(([x,y])=>walls.add(y*cols+x));
+  const key=(x,y)=>y*cols+x;
+  const scoreEl=document.getElementById("dog-score");
+  const bonesEl=document.getElementById("dog-bones");
+  const overlay=document.getElementById("dog-overlay");
+  let bones=[],dog,cats,dir,nextDir,score,timer,running,ended;
+  const totalBones=()=>bones.length;
+  function blocked(x,y){return x<0||y<0||x>=cols||y>=rows||walls.has(key(x,y));}
+  function reset(){
+    bones=[];
+    for(let y=1;y<rows-1;y++) for(let x=1;x<cols-1;x++) if(!walls.has(key(x,y)) && !(x===1&&y===1) && !(x===13&&y===15) && !(x===13&&y===1)) bones.push(key(x,y));
+    dog={x:1,y:1}; cats=[{x:13,y:15,step:0},{x:13,y:1,step:1}];
+    dir={x:0,y:0};nextDir={x:0,y:0};score=0;ended=false;
+    updateStats();draw();
   }
-  function updateStats() { scoreEl.textContent = score; bonesEl.textContent = (layout.reduce((n,r)=>n+[...r].filter(c=>c==="."||c==="o").length,0)-bones.size)+"/"+layout.reduce((n,r)=>n+[...r].filter(c=>c==="."||c==="o").length,0); }
-  function blocked(x,y) { return x<0 || y<0 || x>=cols || y>=rows || walls.has(y*cols+x); }
-  function draw() {
+  function updateStats(){scoreEl.textContent=String(score).padStart(3,"0");bonesEl.textContent=(totalBones()-bones.length)+"/"+totalBones();}
+  function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+  function drawDog(x,y){
+    const cx=x*tile+10,cy=y*tile+10;
+    ctx.fillStyle="#f4c56d";ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#c98743";ctx.beginPath();ctx.ellipse(cx-6,cy-5,3,5,-.5,0,Math.PI*2);ctx.ellipse(cx+6,cy-5,3,5,.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#30213a";ctx.beginPath();ctx.arc(cx-2.5,cy-1,1,0,Math.PI*2);ctx.arc(cx+2.5,cy-1,1,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#56352a";ctx.beginPath();ctx.arc(cx,cy+2,1.7,0,Math.PI*2);ctx.fill();
+  }
+  function drawCat(cat){
+    const cx=cat.x*tile+10,cy=cat.y*tile+10;
+    ctx.fillStyle="#f08a9b";ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(cx-6,cy-3);ctx.lineTo(cx-5,cy-10);ctx.lineTo(cx,cy-5);ctx.moveTo(cx+6,cy-3);ctx.lineTo(cx+5,cy-10);ctx.lineTo(cx,cy-5);ctx.fill();
+    ctx.fillStyle="#43283d";ctx.fillRect(cx-3,cy-1,1.5,2);ctx.fillRect(cx+2,cy-1,1.5,2);
+  }
+  function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) {
-      const px=x*tile, py=y*tile, key=y*cols+x;
-      if(walls.has(key)) { ctx.fillStyle="#303c79"; ctx.fillRect(px,py,tile,tile); ctx.strokeStyle="#6476c2"; ctx.strokeRect(px+2,py+2,tile-4,tile-4); }
-      else { ctx.fillStyle="#171d3b"; ctx.fillRect(px,py,tile,tile); if(bones.has(key)){ctx.font="12px Arial";ctx.textAlign="center";ctx.fillStyle="#ffe6a6";ctx.fillText("🦴",px+10,py+14);} }
+    ctx.fillStyle="#10152c";ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+      const px=x*tile,py=y*tile;
+      if(walls.has(key(x,y))){
+        roundedRect(px+1,py+1,tile-2,tile-2,5,"#34477f");
+        ctx.strokeStyle="#6479bd";ctx.lineWidth=1;ctx.strokeRect(px+4,py+4,tile-8,tile-8);
+      }else{
+        ctx.fillStyle="#171f3d";ctx.fillRect(px,py,tile,tile);
+        if(bones.includes(key(x,y))){
+          ctx.fillStyle="#ffe5a0";ctx.beginPath();ctx.arc(px+10,py+10,2.5,0,Math.PI*2);ctx.fill();
+        }
+      }
     }
-    ctx.font="17px Arial"; ctx.textAlign="center";
-    ctx.fillText("🐶",dog.x*tile+10,dog.y*tile+15);
-    cats.forEach(c=>ctx.fillText("🐱",c.x*tile+10,c.y*tile+15));
+    cats.forEach(drawCat);drawDog(dog.x,dog.y);
   }
-  function setDirection(x,y) { nextDirection={x,y}; if(!running) start(); }
-  function move() {
-    if(!running) return;
-    if(!blocked(dog.x+nextDirection.x,dog.y+nextDirection.y)) direction=nextDirection;
-    const nx=dog.x+direction.x, ny=dog.y+direction.y;
-    if(!blocked(nx,ny)){dog.x=nx;dog.y=ny;}
-    const key=dog.y*cols+dog.x;
-    if(bones.delete(key)){score+=10;updateStats();}
-    cats.forEach(cat=>{
-      const choices=[[1,0],[-1,0],[0,1],[0,-1]].filter(([x,y])=>!blocked(cat.x+x,cat.y+y));
-      choices.sort((a,b)=>Math.abs(cat.x+a[0]-dog.x)+Math.abs(cat.y+a[1]-dog.y)-(Math.abs(cat.x+b[0]-dog.x)+Math.abs(cat.y+b[1]-dog.y)));
-      const pick=Math.random()<.72?choices[0]:choices[Math.floor(Math.random()*choices.length)];
-      if(pick){cat.x+=pick[0];cat.y+=pick[1];}
-    });
-    if(cats.some(c=>c.x===dog.x&&c.y===dog.y)){end(false);return;}
-    if(!bones.size){end(true);return;}
+  function chooseCatMove(cat){
+    const options=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>!blocked(cat.x+dx,cat.y+dy));
+    if(!options.length)return;
+    options.sort((a,b)=>(Math.abs(cat.x+a[0]-dog.x)+Math.abs(cat.y+a[1]-dog.y))-(Math.abs(cat.x+b[0]-dog.x)+Math.abs(cat.y+b[1]-dog.y)));
+    const pick=Math.random()<.68?options[0]:options[Math.floor(Math.random()*options.length)];
+    cat.x+=pick[0];cat.y+=pick[1];
+  }
+  function tick(){
+    if(!running)return;
+    if(!blocked(dog.x+nextDir.x,dog.y+nextDir.y))dir={...nextDir};
+    if(!blocked(dog.x+dir.x,dog.y+dir.y)){dog.x+=dir.x;dog.y+=dir.y;}
+    const index=bones.indexOf(key(dog.x,dog.y));
+    if(index>=0){bones.splice(index,1);score+=10;updateStats();}
+    cats.forEach((cat,i)=>{cat.step++;if(cat.step%2===0)chooseCatMove(cat);});
     draw();
+    if(cats.some(c=>c.x===dog.x&&c.y===dog.y)){finish(false);return;}
+    if(!bones.length){finish(true);}
   }
-  function start(){if(running)return;running=true;overlay.classList.add("is-hidden");timer=setInterval(move,180);}
-  function end(success){running=false;clearInterval(timer);won=success;ended=true;overlay.classList.remove("is-hidden");document.getElementById("dog-overlay-emoji").textContent=success?"🏆":"🐾";document.getElementById("dog-overlay-title").textContent=success?"Todos os ossinhos!":"O gato te pegou!";document.getElementById("dog-overlay-text").textContent=success?"Totó está de barriga cheia. Pontuação: "+score:"Tenta outra vez! Pontuação: "+score;document.getElementById("dog-start").textContent="Jogar novamente →";}
-  function restart(){clearInterval(timer);running=false;reset();overlay.classList.remove("is-hidden");document.getElementById("dog-overlay-emoji").textContent="🐶";document.getElementById("dog-overlay-title").textContent="Bora, Totó!";document.getElementById("dog-overlay-text").textContent="Recolha todos os ossinhos e desvie dos gatinhos.";}
-  document.getElementById("dog-start").addEventListener("click",()=>{if(ended)restart();start();});
-  document.querySelectorAll("[data-dog-dir]").forEach(btn=>btn.addEventListener("click",()=>{const d=btn.dataset.dogDir;setDirection(d==="left"?-1:d==="right"?1:0,d==="up"?-1:d==="down"?1:0);}));
-  document.addEventListener("keydown",e=>{const map={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};const key=e.key.length===1?e.key.toLowerCase():e.key;if(map[key]&&document.getElementById("dogpacman-screen")&&!document.getElementById("dogpacman-screen").classList.contains("hidden")){e.preventDefault();setDirection(...map[key]);}});
+  function start(){
+    if(running)return;
+    if(ended)reset();
+    running=true;overlay.classList.add("is-hidden");timer=setInterval(tick,190);
+  }
+  function finish(win){
+    running=false;ended=true;clearInterval(timer);overlay.classList.remove("is-hidden");
+    document.getElementById("dog-overlay-emoji").textContent=win?"🏆":"🐾";
+    document.getElementById("dog-overlay-title").textContent=win?"Missão cumprida!":"Os gatos te pegaram!";
+    document.getElementById("dog-overlay-text").textContent=win?"Totó encontrou todos os ossinhos! Pontuação: "+score:"Não desiste! Tente outra partida. Pontuação: "+score;
+    document.getElementById("dog-start").innerHTML='JOGAR NOVAMENTE <span>↻</span>';
+  }
+  function setDirection(name){
+    const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+    nextDir=dirs[name];if(!running&&!ended)start();
+  }
+  document.getElementById("dog-start").addEventListener("click",()=>{
+    if(ended){
+      reset();
+      document.getElementById("dog-overlay-emoji").textContent="🐶";
+      document.getElementById("dog-overlay-title").textContent="Bora, Totó!";
+      document.getElementById("dog-overlay-text").textContent="Pegue os ossinhos brilhantes e não deixe os gatos encostarem em você.";
+      document.getElementById("dog-start").innerHTML='COMEÇAR JOGO <span>→</span>';
+    }
+    start();
+  });
+  document.querySelectorAll("[data-dog-dir]").forEach(btn=>btn.addEventListener("click",()=>setDirection(btn.dataset.dogDir)));
+  document.addEventListener("keydown",event=>{
+    const screen=document.getElementById("dogpacman-screen");
+    if(!screen||screen.classList.contains("hidden"))return;
+    const keys={ArrowUp:"up",w:"up",ArrowDown:"down",s:"down",ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right"};
+    const dirName=keys[event.key.length===1?event.key.toLowerCase():event.key];
+    if(dirName){event.preventDefault();setDirection(dirName);}
+  });
   reset();
 })();
