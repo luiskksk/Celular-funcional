@@ -285,7 +285,8 @@ function restoreAppOrder() {
     });
   }
 
-  apps.forEach(app => appGrids[0].appendChild(app));
+  // Apps novos ou antigos que ainda não aparecem no histórico ficam
+  // na página em que já estão no HTML, sem serem jogados para a primeira.
   updateEmptyPage();
   saveAppOrder();
 }
