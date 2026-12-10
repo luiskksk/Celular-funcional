@@ -36,13 +36,14 @@ $('status').textContent=state.seals?'Selos: '+state.seals+' · Multiplicador ×'
 function renderUpgrades(){
 $('upgradeList').innerHTML=upgrades.map((u,i)=>{const cost=price(i);return '<button class="upgrade" data-index="'+i+'" '+(state.energy<cost?'disabled':'')+'><span class="ico">'+u.icon+'</span><span class="info"><b>'+u.name+' <small style="display:inline;color:#d0aaff">×'+state.owned[i]+'</small></b><small>'+u.desc+' · +'+u.power+(u.kind==='click'?' por toque':' / segundo')+'</small></span><span class="price">✦ '+fmt(cost)+'</span></button>'}).join('');
 }
+function syncUpgradeAvailability(){$('upgradeList').querySelectorAll('.upgrade').forEach(btn=>{const i=Number(btn.dataset.index);btn.disabled=state.energy<price(i)})}
 function render(){renderStats();renderUpgrades();save()}
 function addGain(x,y){const el=document.createElement('span');el.className='gain';el.textContent='+'+fmt(state.click*multiplier());el.style.left=x+'px';el.style.top=y+'px';$('tap').append(el);setTimeout(()=>el.remove(),800)}
 $('tap').addEventListener('pointerdown',e=>{const r=$('tap').getBoundingClientRect();const gain=state.click*multiplier();state.energy+=gain;state.total+=gain;addGain(e.clientX-r.left,e.clientY-r.top);renderStats();save()});
 $('upgradeList').addEventListener('click',e=>{const btn=e.target.closest('[data-index]');if(!btn)return;const i=Number(btn.dataset.index),cost=price(i),u=upgrades[i];if(state.energy<cost)return;state.energy-=cost;state.owned[i]++;if(u.kind==='click')state.click+=u.power;else state.auto+=u.power;render()});
 $('domain').addEventListener('click',()=>{if(state.energy<1e6)return;state.seals++;state.energy=0;state.click=1;state.auto=0;state.owned=Array(upgrades.length).fill(0);render();$('status').textContent='DOMÍNIO EXPANDIDO! Seu poder permanente aumentou.'});
 $('reset').addEventListener('click',()=>{if(confirm('Tem certeza que deseja apagar todo o progresso?')){state=fresh();render()}});
-setInterval(()=>{if(state.auto>0){const gain=state.auto*multiplier()/2;state.energy+=gain;state.total+=gain;renderStats();save()}},500);
+setInterval(()=>{if(state.auto>0){const gain=state.auto*multiplier()/2;state.energy+=gain;state.total+=gain;renderStats();syncUpgradeAvailability();save()}},500);
 render();
 })();
 </script></body></html>
