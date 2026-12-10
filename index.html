@@ -33,6 +33,10 @@
           <span class="app-icon snake-app-icon">🐍</span>
           <span>Cobrinha</span>
         </button>
+        <button class="app-button" data-open="volleyball">
+          <span class="app-icon volley-app-icon">🏐</span>
+          <span>Vôlei</span>
+        </button>
       </div>
       <div class="home-footer">Seu celular, do seu jeito.</div>
     </section>
@@ -148,7 +152,45 @@
       </div>
     </section>
 
-    <div class="navigation-bar"><span></span></div>
+
+    <section id="volleyball-screen" class="screen volley-screen hidden">
+      <header class="volley-header">
+        <button class="back-button" data-home aria-label="Voltar">‹</button>
+        <div><span class="volley-eyebrow">ARCADE DO CELULAR</span><h2>Vôlei Mania</h2></div>
+        <span class="volley-ball-icon">🏐</span>
+      </header>
+      <div class="volley-content">
+        <div class="volley-intro"><span>🏖️ PARTIDA RÁPIDA</span><p>Defenda sua quadra e mande a bola por cima da rede!</p></div>
+        <div class="volley-score">
+          <div><small>VOCÊ</small><strong id="volley-player-score">0</strong></div>
+          <span class="score-divider">:</span>
+          <div><small>CPU</small><strong id="volley-cpu-score">0</strong></div>
+          <span class="volley-target">ATÉ 5 PONTOS</span>
+        </div>
+        <div class="volley-court-wrap">
+          <canvas id="volley-canvas" width="360" height="300" aria-label="Quadra de vôlei"></canvas>
+          <div class="volley-overlay" id="volley-overlay">
+            <div class="volley-overlay-card">
+              <span id="volley-overlay-emoji">🏐</span>
+              <h3 id="volley-overlay-title">Bora pro jogo!</h3>
+              <p id="volley-overlay-text">Use WASD para se mover. Faça a bola cair na quadra adversária!</p>
+              <button id="volley-start">Começar partida →</button>
+            </div>
+          </div>
+        </div>
+        <div class="volley-controls">
+          <div class="volley-control-copy"><strong>CONTROLES</strong><span>W pular · A/D mover · S mergulhar</span></div>
+          <div class="volley-touch">
+            <button data-volley-key="a" aria-label="Mover para esquerda">◀</button>
+            <button data-volley-key="w" aria-label="Pular">▲</button>
+            <button data-volley-key="s" aria-label="Mergulhar">▼</button>
+            <button data-volley-key="d" aria-label="Mover para direita">▶</button>
+          </div>
+          <p class="volley-tip">Dica: pule perto da bola para rebater!</p>
+        </div>
+      </div>
+    </section>
+\n    <div class="navigation-bar"><span></span></div>
   </main>
   <script src="script.js"></script>
   <script src="jogos/cobrinha/snake.js"></script>
