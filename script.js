@@ -17,6 +17,23 @@ document.querySelectorAll("[data-home]").forEach(button => {
   button.addEventListener("click", () => openScreen("home"));
 });
 
+// Papel de parede escolhido na galeria Wallsy
+function aplicarPapelDeParede() {
+  const tela = document.getElementById("home-screen");
+  try {
+    const salvo = JSON.parse(localStorage.getItem("meu-celular-wallpaper") || "null");
+    if (salvo && salvo.url) {
+      tela.style.backgroundImage = 'linear-gradient(180deg, #07101a55, #07101a88), url("' + salvo.url.replace(/["\\]/g, "") + '")';
+      tela.style.backgroundSize = "cover";
+      tela.style.backgroundPosition = "center";
+      tela.style.backgroundRepeat = "no-repeat";
+    }
+  } catch (erro) {
+    console.warn("Não foi possível carregar o papel de parede salvo.", erro);
+  }
+}
+aplicarPapelDeParede();
+
 // Relógio e data
 function updateClock() {
   const now = new Date();
