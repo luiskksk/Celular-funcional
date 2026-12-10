@@ -23,7 +23,7 @@
     "###############"
   ];
   const rows = layout.length, cols = layout[0].length;
-  let walls, bones, dog, cats, direction, nextDirection, score, running, timer, won;
+  let walls, bones, dog, cats, direction, nextDirection, score, running, timer, won, ended;
   const scoreEl = document.getElementById("dog-score");
   const bonesEl = document.getElementById("dog-bones");
   const overlay = document.getElementById("dog-overlay");
@@ -37,7 +37,7 @@
     dog = {x:1,y:1};
     cats = [{x:13,y:15},{x:13,y:1}];
     direction = {x:0,y:0}; nextDirection = {x:0,y:0};
-    score = 0; won = false; updateStats(); draw();
+    score = 0; won = false; ended = false; updateStats(); draw();
   }
   function updateStats() { scoreEl.textContent = score; bonesEl.textContent = (layout.reduce((n,r)=>n+[...r].filter(c=>c==="."||c==="o").length,0)-bones.size)+"/"+layout.reduce((n,r)=>n+[...r].filter(c=>c==="."||c==="o").length,0); }
   function blocked(x,y) { return x<0 || y<0 || x>=cols || y>=rows || walls.has(y*cols+x); }
@@ -71,9 +71,9 @@
     draw();
   }
   function start(){if(running)return;running=true;overlay.classList.add("is-hidden");timer=setInterval(move,180);}
-  function end(success){running=false;clearInterval(timer);won=success;overlay.classList.remove("is-hidden");document.getElementById("dog-overlay-emoji").textContent=success?"🏆":"🐾";document.getElementById("dog-overlay-title").textContent=success?"Todos os ossinhos!":"O gato te pegou!";document.getElementById("dog-overlay-text").textContent=success?"Totó está de barriga cheia. Pontuação: "+score:"Tenta outra vez! Pontuação: "+score;document.getElementById("dog-start").textContent="Jogar novamente →";}
+  function end(success){running=false;clearInterval(timer);won=success;ended=true;overlay.classList.remove("is-hidden");document.getElementById("dog-overlay-emoji").textContent=success?"🏆":"🐾";document.getElementById("dog-overlay-title").textContent=success?"Todos os ossinhos!":"O gato te pegou!";document.getElementById("dog-overlay-text").textContent=success?"Totó está de barriga cheia. Pontuação: "+score:"Tenta outra vez! Pontuação: "+score;document.getElementById("dog-start").textContent="Jogar novamente →";}
   function restart(){clearInterval(timer);running=false;reset();overlay.classList.remove("is-hidden");document.getElementById("dog-overlay-emoji").textContent="🐶";document.getElementById("dog-overlay-title").textContent="Bora, Totó!";document.getElementById("dog-overlay-text").textContent="Recolha todos os ossinhos e desvie dos gatinhos.";}
-  document.getElementById("dog-start").addEventListener("click",()=>{if(won||!bones||!bones.size)restart();start();});
+  document.getElementById("dog-start").addEventListener("click",()=>{if(ended)restart();start();});
   document.querySelectorAll("[data-dog-dir]").forEach(btn=>btn.addEventListener("click",()=>{const d=btn.dataset.dogDir;setDirection(d==="left"?-1:d==="right"?1:0,d==="up"?-1:d==="down"?1:0);}));
   document.addEventListener("keydown",e=>{const map={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};const key=e.key.length===1?e.key.toLowerCase():e.key;if(map[key]&&document.getElementById("dogpacman-screen")&&!document.getElementById("dogpacman-screen").classList.contains("hidden")){e.preventDefault();setDirection(...map[key]);}});
   reset();
