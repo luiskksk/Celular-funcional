@@ -345,3 +345,26 @@ body {
   .dpad { margin-top: 7px; }
 }
 
+
+
+/* Organização dos aplicativos por arrastar e soltar */
+.app-grid { min-height: 105px; align-content: start; }
+.app-button { touch-action: none; -webkit-user-select: none; user-select: none; }
+.app-button.is-being-dragged {
+  opacity: .38;
+  transform: scale(.92);
+}
+.app-grid.drag-target {
+  outline: 1px dashed #bfdbfe88;
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+.app-drag-ghost {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.08);
+  opacity: .94;
+  filter: drop-shadow(0 12px 18px #0006);
+}
+.app-drag-ghost .app-icon { transform: none; }
