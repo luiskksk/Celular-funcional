@@ -20,12 +20,13 @@
   const scoreEl=document.getElementById("dog-score");
   const bonesEl=document.getElementById("dog-bones");
   const overlay=document.getElementById("dog-overlay");
-  let bones=[],dog,cats,dir,nextDir,score,timer,running,ended;
-  const totalBones=()=>bones.length;
+  let bones=[],dog,cats,dir,nextDir,score,timer,running,ended,totalBoneCount=0;
+  const totalBones=()=>totalBoneCount;
   function blocked(x,y){return x<0||y<0||x>=cols||y>=rows||walls.has(key(x,y));}
   function reset(){
     bones=[];
     for(let y=1;y<rows-1;y++) for(let x=1;x<cols-1;x++) if(!walls.has(key(x,y)) && !(x===1&&y===1) && !(x===13&&y===15) && !(x===13&&y===1)) bones.push(key(x,y));
+    totalBoneCount=bones.length;
     dog={x:1,y:1}; cats=[{x:13,y:15,step:0},{x:13,y:1,step:1}];
     dir={x:0,y:0};nextDir={x:0,y:0};score=0;ended=false;
     updateStats();draw();
