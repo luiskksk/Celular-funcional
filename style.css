@@ -49,11 +49,49 @@ body {
 .hidden { display: none !important; }
 
 .home-screen {
-  padding: 35px 25px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #172554, #1e3a8a 55%, #2563eb);
+  touch-action: pan-y;
+  user-select: none;
+}
+.home-pages {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transition: transform .28s ease;
+  will-change: transform;
+}
+.home-page {
+  flex: 0 0 50%;
+  min-width: 0;
+  height: 100%;
+  padding: 35px 25px 48px;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(155deg, #172554, #1e3a8a 55%, #2563eb);
 }
+.second-home-page {
+  align-items: center;
+  justify-content: center;
+}
+.second-page-message { text-align: center; color: #dbeafe; }
+.second-page-message > span {
+  width: 64px; height: 64px; margin: 0 auto 15px;
+  display: grid; place-items: center; border: 1px dashed #bfdbfe99;
+  border-radius: 20px; font-size: 32px; color: #bfdbfe;
+}
+.second-page-message h2 { font-size: 19px; margin-bottom: 8px; }
+.second-page-message p { max-width: 190px; color: #bfdbfe; font-size: 12px; line-height: 1.5; }
+.home-page-indicator {
+  position: absolute; bottom: 14px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 7px; pointer-events: none;
+}
+.home-page-indicator span {
+  width: 6px; height: 6px; border-radius: 50%; background: #ffffff66;
+  transition: width .2s, background .2s;
+}
+.home-page-indicator span.active { width: 19px; border-radius: 8px; background: white; }
+.home-screen.is-dragging .home-pages { transition: none; }
 
 .home-heading { margin-top: 25px; }
 .home-heading p { color: #bfdbfe; font-size: 14px; margin-bottom: 12px; }
