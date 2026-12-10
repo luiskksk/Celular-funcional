@@ -14,7 +14,17 @@
 <body><main class="app">
 <header class="top"><a class="back" href="../index.html">← Voltar ao celular</a><span class="brand">WALLSY / WALLPAPERS</span></header>
 <section class="hero"><div class="eyebrow">PERSONALIZE SUA TELA</div><h1>SEU ESTILO.<br><span>SUA TELA.</span></h1><p>Escolha um visual novo para o seu celular ou computador.</p></section>
-<section class="add-panel"><h2>＋ Adicionar meu wallpaper</h2><p>Use uma imagem da internet por link ou envie um arquivo do seu dispositivo.</p><div class="add-grid"><input id="customName" class="add-field" type="text" maxlength="45" placeholder="Nome da imagem"><select id="customCategory" class="add-field"><option>Anime</option><option>Games</option><option>Carros</option><option>Natureza</option><option>Espaço</option></select><input id="imageUrl" class="add-field" type="url" placeholder="Cole o link direto da imagem" style="grid-column:1/-1"><input id="imageFile" class="add-field" type="file" accept="image/*" style="grid-column:1/-1"></div><div class="add-actions"><button id="addByUrl" class="add-button" type="button">ADICIONAR LINK</button><button id="addByFile" class="add-button secondary" type="button">ENVIAR IMAGEM</button></div><div id="addStatus" class="add-status" aria-live="polite"></div></section><section class="toolbar"><input id="search" class="search" type="search" placeholder="Buscar wallpapers..." aria-label="Buscar wallpapers"><div class="filters" id="filters"><button class="filter active" data-category="Todos">Todos</button><button class="filter" data-category="Anime">Anime</button><button class="filter" data-category="Games">Games</button><button class="filter" data-category="Carros">Carros</button><button class="filter" data-category="Natureza">Natureza</button><button class="filter" data-category="Espaço">Espaço</button><button class="filter" data-category="Favoritos">♥ Favoritos</button></div></section>
+<section class="add-panel">
+<h2>＋ Adicionar imagem do computador</h2>
+<p>Escolha uma foto salva no seu dispositivo e adicione direto à sua galeria.</p>
+<div class="add-grid">
+<input id="customName" class="add-field" type="text" maxlength="45" placeholder="Nome da imagem (opcional)">
+<select id="customCategory" class="add-field"><option>Anime</option><option>Games</option><option>Carros</option><option>Natureza</option><option>Espaço</option></select>
+<input id="imageFile" class="add-field" type="file" accept="image/*" style="grid-column:1/-1">
+</div>
+<div class="add-actions"><button id="addByFile" class="add-button" type="button">ADICIONAR À GALERIA</button></div>
+<div id="addStatus" class="add-status" aria-live="polite"></div>
+</section><section class="toolbar"><input id="search" class="search" type="search" placeholder="Buscar wallpapers..." aria-label="Buscar wallpapers"><div class="filters" id="filters"><button class="filter active" data-category="Todos">Todos</button><button class="filter" data-category="Anime">Anime</button><button class="filter" data-category="Games">Games</button><button class="filter" data-category="Carros">Carros</button><button class="filter" data-category="Natureza">Natureza</button><button class="filter" data-category="Espaço">Espaço</button><button class="filter" data-category="Favoritos">♥ Favoritos</button></div></section>
 <section class="grid" id="gallery" aria-live="polite"></section>
 <p class="foot">Imagens carregadas de fontes externas. Use a prévia para abrir e salvar a imagem em alta resolução.</p>
 </main>
@@ -35,7 +45,9 @@ const wallpapers=[
 {id:12,name:"Planeta distante",category:"Espaço",tags:"planeta universo espaço",url:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=90"}
 ];
 const gallery=document.getElementById("gallery"),search=document.getElementById("search"),modal=document.getElementById("modal");
-let category="Todos",favorites=[],customWallpapers=[];\ntry{customWallpapers=JSON.parse(localStorage.getItem("wallsy-custom")||"[]");if(!Array.isArray(customWallpapers))customWallpapers=[]}catch{customWallpapers=[]}\nfunction allWallpapers(){return [...wallpapers,...customWallpapers]}
+let category="Todos",favorites=[],customWallpapers=[];
+try{customWallpapers=JSON.parse(localStorage.getItem("wallsy-custom")||"[]");if(!Array.isArray(customWallpapers))customWallpapers=[]}catch{customWallpapers=[]}
+function allWallpapers(){return [...wallpapers,...customWallpapers]}
 try{favorites=JSON.parse(localStorage.getItem("wallsy-favorites")||"[]");if(!Array.isArray(favorites))favorites=[]}catch{favorites=[]}
 function save(){try{localStorage.setItem("wallsy-favorites",JSON.stringify(favorites))}catch{}}
 function render(){
@@ -71,11 +83,6 @@ function addCustomWallpaper(url,source){
  img.src=url;
 }
 function categoryFilterAll(){category="Todos";document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.category==="Todos"))}
-document.getElementById("addByUrl").addEventListener("click",()=>{
- const input=document.getElementById("imageUrl"),url=input.value.trim();
- if(!/^https?:\\/\\//i.test(url)){document.getElementById("addStatus").textContent="Cole um link direto começando com http:// ou https://.";return}
- addCustomWallpaper(url);input.value="";
-});
 document.getElementById("addByFile").addEventListener("click",()=>{
  const file=document.getElementById("imageFile").files[0],status=document.getElementById("addStatus");
  if(!file){status.textContent="Escolha uma imagem primeiro.";return}
@@ -93,6 +100,7 @@ document.getElementById("removeWallpaper").addEventListener("click",()=>{
  try{localStorage.setItem("wallsy-custom",JSON.stringify(customWallpapers));save();closePreview();render();document.getElementById("addStatus").textContent="Imagem removida da tua galeria."}
  catch{document.getElementById("addStatus").textContent="Não foi possível atualizar a galeria."}
 });
-\nsearch.addEventListener("input",render);document.getElementById("filters").addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;category=btn.dataset.category;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));render()});
+
+search.addEventListener("input",render);document.getElementById("filters").addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;category=btn.dataset.category;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));render()});
 document.getElementById("setWallpaper").addEventListener("click",()=>{const url=document.getElementById("setWallpaper").dataset.url;const name=document.getElementById("setWallpaper").dataset.name;try{localStorage.setItem("meu-celular-wallpaper",JSON.stringify({url,name}));document.getElementById("wallpaperStatus").textContent="✓ Papel de parede aplicado! Volte à tela inicial do celular."}catch{document.getElementById("wallpaperStatus").textContent="Não foi possível salvar neste navegador."}});document.getElementById("close").addEventListener("click",closePreview);modal.addEventListener("click",e=>{if(e.target===modal)closePreview()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview()});render();
 </script></body></html>
