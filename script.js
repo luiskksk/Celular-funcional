@@ -249,15 +249,11 @@ let appDrag = null;
 let suppressAppClick = false;
 
 function updateEmptyPage() {
-  if (secondPageEmpty) {
+  if (secondPageEmpty && appGrids[1]) {
     secondPageEmpty.hidden = !!appGrids[1].querySelector(".app-button");
   }
 }
 
-<<<<<<< HEAD
-function saveAppOrder() {
-  const order = appGrids.map(grid => [...grid.querySelectorAll(".app-button")].map(app => app.dataset.open));
-=======
 function getAppKey(app) {
   return app.dataset.appId || app.dataset.open || app.getAttribute("href");
 }
@@ -266,7 +262,6 @@ function saveAppOrder() {
   const order = appGrids.map(grid =>
     [...grid.querySelectorAll(".app-button")].map(getAppKey).filter(Boolean)
   );
->>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
   localStorage.setItem(APP_ORDER_KEY, JSON.stringify(order));
   updateEmptyPage();
 }
@@ -274,16 +269,6 @@ function saveAppOrder() {
 function restoreAppOrder() {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(APP_ORDER_KEY)); } catch {}
-<<<<<<< HEAD
-  const apps = new Map([...document.querySelectorAll(".app-button[data-open]")].map(app => [app.dataset.open, app]));
-  if (Array.isArray(saved)) {
-    saved.forEach((page, index) => {
-      if (!appGrids[index] || !Array.isArray(page)) return;
-      page.forEach(name => {
-        if (apps.has(name)) {
-          appGrids[index].appendChild(apps.get(name));
-          apps.delete(name);
-=======
   const apps = new Map(
     [...document.querySelectorAll(".home-page .app-button")]
       .map(app => [getAppKey(app), app])
@@ -297,18 +282,13 @@ function restoreAppOrder() {
         if (apps.has(key)) {
           appGrids[index].appendChild(apps.get(key));
           apps.delete(key);
->>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
         }
       });
     });
   }
-<<<<<<< HEAD
-  apps.forEach(app => appGrids[0].appendChild(app));
-=======
 
   // Apps novos ou antigos que ainda não aparecem no histórico ficam
   // na página em que já estão no HTML, sem serem jogados para a primeira.
->>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
   updateEmptyPage();
   saveAppOrder();
 }
@@ -342,11 +322,7 @@ function startAppHold(event) {
   }, 420);
 }
 
-<<<<<<< HEAD
-document.querySelectorAll(".app-button[data-open]").forEach(app => {
-=======
 document.querySelectorAll(".home-page .app-button").forEach(app => {
->>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
   app.addEventListener("pointerdown", startAppHold);
   app.addEventListener("pointermove", event => {
     if (pendingAppHold?.app === app &&
