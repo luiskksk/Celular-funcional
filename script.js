@@ -217,3 +217,113 @@ homeScreen.addEventListener("pointercancel", () => {
   homeScreen.classList.remove("is-dragging");
   showHomePage(homePage);
 });
+
+
+// Organização dos apps: segure, arraste e solte para mudar de posição/página.
+const APP_ORDER_KEY = "meu-celular-apps-v1";
+const appGrids = [...document.querySelectorAll("[data-app-grid], .app-grid")];
+const secondPageEmpty = document.getElementById("second-page-empty");
+let appHoldTimer = null;
+let appDrag = null;
+let suppressAppClick = false;
+
+function saveAppOrder() {
+  const order = appGrids.map(grid => [...grid.querySelectorAll(".app-button")].map(app => app.dataset.open));
+  localStorage.setItem(APP_ORDER_KEY, JSON.stringify(order));
+  if (secondPageEmpty) {
+    secondPageEmpty.style.display = appGrids[1]?.querySelector(".app-button") ? "none" : "";
+  }
+}
+
+function restoreAppOrder() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(APP_ORDER_KEY)); } catch {}
+  if (!Array.isArray(saved)) { saveAppOrder(); return; }
+  const apps = new Map([...document.querySelectorAll(".app-button[data-open]")].map(app => [app.dataset.open, app]));
+  saved.forEach((page, index) => {
+    const grid = appGrids[index];
+    if (!grid || !Array.isArray(page)) return;
+    page.forEach(name => { if (apps.has(name)) grid.appendChild(apps.get(name)); });
+  });
+  apps.forEach(app => appGrids[0].appendChild(app));
+  saveAppOrder();
+}
+
+function clearAppHold() {
+  clearTimeout(appHoldTimer);
+  appHoldTimer = null;
+}
+
+function startAppHold(event) {
+  if (event.button !== undefined && event.button !== 0) return;
+  const app = event.currentTarget;
+  clearAppHold();
+  const startX = event.clientX;
+  const startY = event.clientY;
+  appHoldTimer = setTimeout(() => {
+    appDrag = { app, pointerId: event.pointerId, startX, startY, moved: false };
+    app.classList.add("is-being-dragged");
+    const ghost = app.cloneNode(true);
+    ghost.classList.add("app-drag-ghost");
+    ghost.style.left = startX + "px";
+    ghost.style.top = startY + "px";
+    ghost.style.width = app.getBoundingClientRect().width + "px";
+    document.body.appendChild(ghost);
+    appDrag.ghost = ghost;
+    appDrag.moved = true;
+  }, 260);
+}
+
+document.querySelectorAll(".app-button").forEach(app => {
+  app.addEventListener("pointerdown", startAppHold);
+  app.addEventListener("pointerup", clearAppHold);
+  app.addEventListener("pointercancel", clearAppHold);
+  app.addEventListener("pointermove", event => {
+    if (appDrag && appDrag.app === app) moveDraggedApp(event);
+    else if (appHoldTimer && Math.hypot(event.clientX - app.getBoundingClientRect().left, event.clientY - app.getBoundingClientRect().top) > 18) clearAppHold();
+  });
+});
+
+function moveDraggedApp(event) {
+  if (!appDrag) return;
+  const { ghost, app } = appDrag;
+  ghost.style.left = event.clientX + "px";
+  ghost.style.top = event.clientY + "px";
+  const under = document.elementFromPoint(event.clientX, event.clientY);
+  const grid = under?.closest(".app-grid");
+  appGrids.forEach(item => item.classList.toggle("drag-target", item === grid));
+  if (!grid) return;
+  const siblings = [...grid.querySelectorAll(".app-button")].filter(item => item !== app);
+  const target = siblings.find(item => {
+    const r = item.getBoundingClientRect();
+    return event.clientY < r.bottom && event.clientX < r.left + r.width / 2;
+  });
+  if (target) grid.insertBefore(app, target);
+  else grid.appendChild(app);
+  appDrag.moved = true;
+}
+
+document.addEventListener("pointermove", event => {
+  if (appDrag) moveDraggedApp(event);
+});
+
+document.addEventListener("pointerup", () => {
+  clearAppHold();
+  if (!appDrag) return;
+  appDrag.app.classList.remove("is-being-dragged");
+  appDrag.ghost.remove();
+  appGrids.forEach(grid => grid.classList.remove("drag-target"));
+  saveAppOrder();
+  suppressAppClick = true;
+  setTimeout(() => { suppressAppClick = false; }, 100);
+  appDrag = null;
+});
+
+document.addEventListener("click", event => {
+  if (suppressAppClick && event.target.closest(".app-button")) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, true);
+
+restoreAppOrder();
