@@ -377,3 +377,31 @@ body {
 @keyframes app-wiggle { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
 .app-drag-ghost { z-index: 99999; }
 .home-page .app-grid.drag-target { outline: 1px dashed #dbeafe99; outline-offset: 5px; }
+
+
+/* Dog Pac-Man */
+.dogpacman-app-icon { background: linear-gradient(145deg,#ffe5a3,#f59e0b); }
+.dogpacman-screen { background:#fff8e9; color:#573b20; overflow-y:auto; }
+.dogpacman-header { min-height:66px; padding:8px 15px; display:flex; align-items:center; gap:10px; background:#fffdf7; border-bottom:1px solid #f1e4ca; }
+.dogpacman-header h2 { font-size:19px; }
+.dogpacman-header .back-button { color:#c47b20; }
+.dogpacman-badge { margin-left:auto; width:39px; height:39px; display:grid; place-items:center; border-radius:14px; background:#fff0cc; font-size:22px; }
+.dogpacman-content { padding:13px 14px 16px; }
+.dogpacman-subtitle { text-align:center; color:#98734c; font-size:11px; margin-bottom:11px; }
+.dogpacman-stats { display:flex; justify-content:space-between; padding:9px 13px; margin-bottom:10px; border-radius:12px; background:#fff; border:1px solid #f0e2c8; }
+.dogpacman-stats span { display:block; color:#ad956f; font-size:8px; font-weight:900; letter-spacing:1px; }
+.dogpacman-stats strong { display:block; margin-top:3px; color:#9a5b17; font-size:17px; }
+.dog-board-wrap { position:relative; width:min(100%,300px); margin:auto; padding:6px; border-radius:16px; background:#e8c98f; box-shadow:0 7px 18px #704b2020; }
+#dog-canvas { display:block; width:100%; height:auto; border-radius:11px; background:#171d3b; touch-action:none; }
+.dog-overlay { position:absolute; inset:6px; display:grid; place-items:center; padding:15px; border-radius:11px; background:#151a32c9; }
+.dog-overlay.is-hidden { display:none; }
+.dog-overlay-card { width:100%; padding:17px 14px; text-align:center; border-radius:17px; background:#fff9ec; }
+.dog-overlay-card > span { display:block; font-size:37px; margin-bottom:6px; }
+.dog-overlay-card h3 { color:#70451c; font-size:17px; }
+.dog-overlay-card p { margin:7px 0 13px; color:#927653; font-size:10px; line-height:1.5; }
+.dog-overlay-card button { width:100%; padding:11px; border:0; border-radius:11px; color:white; background:#e69a32; font-size:11px; font-weight:800; cursor:pointer; }
+.dog-controls { display:flex; flex-direction:column; align-items:center; gap:4px; margin:12px auto 6px; }
+.dog-controls div { display:flex; gap:5px; }
+.dog-controls button { width:39px; height:34px; border:1px solid #eed7ad; border-radius:10px; color:#9b641f; background:#fff; font-weight:900; touch-action:manipulation; }
+.dog-controls button:active { background:#ffedc9; transform:scale(.95); }
+.dog-hint { text-align:center; color:#ad9879; font-size:8px; }
