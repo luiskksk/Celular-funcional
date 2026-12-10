@@ -224,6 +224,7 @@ const APP_ORDER_KEY = "meu-celular-apps-v1";
 const appGrids = [...document.querySelectorAll("[data-app-grid], .app-grid")];
 const secondPageEmpty = document.getElementById("second-page-empty");
 let appHoldTimer = null;
+let pendingAppHold = null;
 let appDrag = null;
 let suppressAppClick = false;
 
@@ -252,6 +253,7 @@ function restoreAppOrder() {
 function clearAppHold() {
   clearTimeout(appHoldTimer);
   appHoldTimer = null;
+  pendingAppHold = null;
 }
 
 function startAppHold(event) {
@@ -260,6 +262,7 @@ function startAppHold(event) {
   clearAppHold();
   const startX = event.clientX;
   const startY = event.clientY;
+  pendingAppHold = { app, startX, startY };
   appHoldTimer = setTimeout(() => {
     appDrag = { app, pointerId: event.pointerId, startX, startY, moved: false };
     app.classList.add("is-being-dragged");
@@ -280,7 +283,7 @@ document.querySelectorAll(".app-button").forEach(app => {
   app.addEventListener("pointercancel", clearAppHold);
   app.addEventListener("pointermove", event => {
     if (appDrag && appDrag.app === app) moveDraggedApp(event);
-    else if (appHoldTimer && Math.hypot(event.clientX - app.getBoundingClientRect().left, event.clientY - app.getBoundingClientRect().top) > 18) clearAppHold();
+    else if (pendingAppHold?.app === app && Math.hypot(event.clientX - pendingAppHold.startX, event.clientY - pendingAppHold.startY) > 12) clearAppHold();
   });
 });
 
@@ -327,3 +330,5 @@ document.addEventListener("click", event => {
 }, true);
 
 restoreAppOrder();
+
+document.addEventListener("pointercancel", () => { if (appDrag) { appDrag.app.classList.remove("is-being-dragged"); appDrag.ghost.remove(); appDrag = null; appGrids.forEach(grid => grid.classList.remove("drag-target")); } });
