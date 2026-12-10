@@ -252,8 +252,14 @@ function updateEmptyPage() {
   }
 }
 
+function getAppKey(app) {
+  return app.dataset.appId || app.dataset.open || app.getAttribute("href");
+}
+
 function saveAppOrder() {
-  const order = appGrids.map(grid => [...grid.querySelectorAll(".app-button")].map(app => app.dataset.open));
+  const order = appGrids.map(grid =>
+    [...grid.querySelectorAll(".app-button")].map(getAppKey).filter(Boolean)
+  );
   localStorage.setItem(APP_ORDER_KEY, JSON.stringify(order));
   updateEmptyPage();
 }
@@ -261,18 +267,24 @@ function saveAppOrder() {
 function restoreAppOrder() {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(APP_ORDER_KEY)); } catch {}
-  const apps = new Map([...document.querySelectorAll(".app-button[data-open]")].map(app => [app.dataset.open, app]));
+  const apps = new Map(
+    [...document.querySelectorAll(".home-page .app-button")]
+      .map(app => [getAppKey(app), app])
+      .filter(([key]) => Boolean(key))
+  );
+
   if (Array.isArray(saved)) {
     saved.forEach((page, index) => {
       if (!appGrids[index] || !Array.isArray(page)) return;
-      page.forEach(name => {
-        if (apps.has(name)) {
-          appGrids[index].appendChild(apps.get(name));
-          apps.delete(name);
+      page.forEach(key => {
+        if (apps.has(key)) {
+          appGrids[index].appendChild(apps.get(key));
+          apps.delete(key);
         }
       });
     });
   }
+
   apps.forEach(app => appGrids[0].appendChild(app));
   updateEmptyPage();
   saveAppOrder();
@@ -307,7 +319,7 @@ function startAppHold(event) {
   }, 420);
 }
 
-document.querySelectorAll(".app-button[data-open]").forEach(app => {
+document.querySelectorAll(".home-page .app-button").forEach(app => {
   app.addEventListener("pointerdown", startAppHold);
   app.addEventListener("pointermove", event => {
     if (pendingAppHold?.app === app &&
