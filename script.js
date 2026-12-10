@@ -163,3 +163,57 @@ document.getElementById("new-chat").addEventListener("click", () => {
 });
 
 renderMessages();
+
+
+// Navegação entre páginas da tela inicial por clique segurado e arrasto.
+const homeScreen = document.getElementById("home-screen");
+const homePages = document.getElementById("home-pages");
+const pageDots = document.querySelectorAll(".home-page-indicator span");
+let homePage = 0;
+let dragStartX = 0;
+let dragStartY = 0;
+let draggingHome = false;
+
+function showHomePage(page) {
+  homePage = Math.max(0, Math.min(1, page));
+  homePages.style.transform = `translateX(-${homePage * 50}%)`;
+  pageDots.forEach((dot, index) => dot.classList.toggle("active", index === homePage));
+}
+
+homeScreen.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || event.target.closest(".app-button, button, a")) return;
+  dragStartX = event.clientX;
+  dragStartY = event.clientY;
+  draggingHome = true;
+  homeScreen.classList.add("is-dragging");
+  homeScreen.setPointerCapture(event.pointerId);
+});
+
+homeScreen.addEventListener("pointermove", event => {
+  if (!draggingHome) return;
+  const deltaX = event.clientX - dragStartX;
+  const deltaY = event.clientY - dragStartY;
+  if (Math.abs(deltaY) > Math.abs(deltaX) + 12) {
+    draggingHome = false;
+    homeScreen.classList.remove("is-dragging");
+    return;
+  }
+  const offset = Math.max(-1, Math.min(0, -homePage + deltaX / homeScreen.clientWidth));
+  homePages.style.transform = `translateX(${offset * 50}%)`;
+});
+
+function finishHomeDrag(event) {
+  if (!draggingHome) return;
+  const deltaX = event.clientX - dragStartX;
+  if (Math.abs(deltaX) > 45) showHomePage(homePage + (deltaX < 0 ? 1 : -1));
+  else showHomePage(homePage);
+  draggingHome = false;
+  homeScreen.classList.remove("is-dragging");
+}
+
+homeScreen.addEventListener("pointerup", finishHomeDrag);
+homeScreen.addEventListener("pointercancel", () => {
+  draggingHome = false;
+  homeScreen.classList.remove("is-dragging");
+  showHomePage(homePage);
+});
