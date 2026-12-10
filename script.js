@@ -248,14 +248,14 @@ let pendingAppHold = null;
 let appDrag = null;
 let suppressAppClick = false;
 
+function getAppKey(app) {
+  return app.dataset.appId || app.dataset.open || app.getAttribute("href");
+}
+
 function updateEmptyPage() {
   if (secondPageEmpty && appGrids[1]) {
     secondPageEmpty.hidden = !!appGrids[1].querySelector(".app-button");
   }
-}
-
-function getAppKey(app) {
-  return app.dataset.appId || app.dataset.open || app.getAttribute("href");
 }
 
 function saveAppOrder() {
@@ -268,7 +268,12 @@ function saveAppOrder() {
 
 function restoreAppOrder() {
   let saved;
-  try { saved = JSON.parse(localStorage.getItem(APP_ORDER_KEY)); } catch {}
+  try {
+    saved = JSON.parse(localStorage.getItem(APP_ORDER_KEY) || "null");
+  } catch {
+    saved = null;
+  }
+
   const apps = new Map(
     [...document.querySelectorAll(".home-page .app-button")]
       .map(app => [getAppKey(app), app])
@@ -279,43 +284,55 @@ function restoreAppOrder() {
     saved.forEach((page, index) => {
       if (!appGrids[index] || !Array.isArray(page)) return;
       page.forEach(key => {
-        if (apps.has(key)) {
-          appGrids[index].appendChild(apps.get(key));
+        const app = apps.get(key);
+        if (app) {
+          appGrids[index].appendChild(app);
           apps.delete(key);
         }
       });
     });
   }
 
-  // Apps novos ou antigos que ainda não aparecem no histórico ficam
-  // na página em que já estão no HTML, sem serem jogados para a primeira.
+  // Aplicativos que ainda não estavam salvos permanecem na página do HTML.
   updateEmptyPage();
   saveAppOrder();
 }
 
 function clearAppHold() {
-  clearTimeout(appHoldTimer);
+  if (appHoldTimer !== null) clearTimeout(appHoldTimer);
   appHoldTimer = null;
   pendingAppHold = null;
 }
 
 function startAppHold(event) {
   if (event.button !== undefined && event.button !== 0) return;
+
   const app = event.currentTarget;
   clearAppHold();
-  const x = event.clientX;
-  const y = event.clientY;
-  pendingAppHold = { app, x, y };
+
+  pendingAppHold = {
+    app,
+    x: event.clientX,
+    y: event.clientY
+  };
+
   appHoldTimer = setTimeout(() => {
     if (!pendingAppHold || pendingAppHold.app !== app) return;
+
+    const rect = app.getBoundingClientRect();
     const ghost = app.cloneNode(true);
     ghost.classList.add("app-drag-ghost");
-    ghost.style.position = "fixed";
-    ghost.style.left = x + "px";
-    ghost.style.top = y + "px";
-    ghost.style.width = app.getBoundingClientRect().width + "px";
+    Object.assign(ghost.style, {
+      position: "fixed",
+      left: rect.left + "px",
+      top: rect.top + "px",
+      width: rect.width + "px",
+      pointerEvents: "none",
+      zIndex: "9999"
+    });
+
     document.body.appendChild(ghost);
-    appDrag = { app, ghost, pointerId: event.pointerId };
+    appDrag = { app, ghost };
     app.classList.add("is-being-dragged");
     homeScreen.classList.add("is-editing");
     clearAppHold();
@@ -324,18 +341,26 @@ function startAppHold(event) {
 
 document.querySelectorAll(".home-page .app-button").forEach(app => {
   app.addEventListener("pointerdown", startAppHold);
+
   app.addEventListener("pointermove", event => {
-    if (pendingAppHold?.app === app &&
-        Math.hypot(event.clientX - pendingAppHold.x, event.clientY - pendingAppHold.y) > 10) {
+    if (
+      pendingAppHold?.app === app &&
+      Math.hypot(
+        event.clientX - pendingAppHold.x,
+        event.clientY - pendingAppHold.y
+      ) > 10
+    ) {
       clearAppHold();
     }
   });
+
   app.addEventListener("pointerup", clearAppHold);
   app.addEventListener("pointercancel", clearAppHold);
 });
 
 function moveDraggedApp(event) {
   if (!appDrag) return;
+
   const { app, ghost } = appDrag;
   ghost.style.left = event.clientX + "px";
   ghost.style.top = event.clientY + "px";
@@ -346,39 +371,46 @@ function moveDraggedApp(event) {
 
   const under = document.elementFromPoint(event.clientX, event.clientY);
   const grid = under?.closest(".app-grid");
-  appGrids.forEach(item => item.classList.toggle("drag-target", item === grid));
-  if (!grid) return;
+  if (!grid || !appGrids.includes(grid)) return;
 
   const others = [...grid.querySelectorAll(".app-button")].filter(item => item !== app);
   const target = others.find(item => {
-    const r = item.getBoundingClientRect();
-    const midY = r.top + r.height / 2;
-    const midX = r.left + r.width / 2;
-    return event.clientY < midY || (Math.abs(event.clientY - midY) < r.height / 2 && event.clientX < midX);
+    const rect = item.getBoundingClientRect();
+    const middleY = rect.top + rect.height / 2;
+    const middleX = rect.left + rect.width / 2;
+    return event.clientY < middleY ||
+      (Math.abs(event.clientY - middleY) < rect.height / 2 && event.clientX < middleX);
   });
+
   if (target) grid.insertBefore(app, target);
   else grid.appendChild(app);
+
+  appGrids.forEach(item => item.classList.toggle("drag-target", item === grid));
 }
 
-document.addEventListener("pointermove", event => {
-  if (appDrag) moveDraggedApp(event);
-});
+document.addEventListener("pointermove", moveDraggedApp);
 
 function finishAppDrag() {
   clearAppHold();
   if (!appDrag) return;
+
   appDrag.app.classList.remove("is-being-dragged");
   appDrag.ghost.remove();
+  appDrag = null;
+
   appGrids.forEach(grid => grid.classList.remove("drag-target"));
   homeScreen.classList.remove("is-editing");
   saveAppOrder();
+
   suppressAppClick = true;
-  setTimeout(() => { suppressAppClick = false; }, 180);
-  appDrag = null;
+  setTimeout(() => {
+    suppressAppClick = false;
+  }, 180);
 }
 
 document.addEventListener("pointerup", finishAppDrag);
 document.addEventListener("pointercancel", finishAppDrag);
+
 document.addEventListener("click", event => {
   if (suppressAppClick && event.target.closest(".app-button")) {
     event.preventDefault();
