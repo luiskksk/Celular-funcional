@@ -20,6 +20,24 @@ document.querySelectorAll("[data-home]").forEach(button => {
   button.addEventListener("click", () => openScreen("home"));
 });
 
+
+// Papel de parede escolhido na galeria Wallsy
+function aplicarPapelDeParede() {
+  const tela = document.getElementById("home-screen");
+  try {
+    const salvo = JSON.parse(localStorage.getItem("meu-celular-wallpaper") || "null");
+    if (salvo && salvo.url) {
+      tela.style.backgroundImage = 'linear-gradient(180deg, #07101a55, #07101a88), url("' + salvo.url.replace(/["\\\\]/g, "") + '")';
+      tela.style.backgroundSize = "cover";
+      tela.style.backgroundPosition = "center";
+      tela.style.backgroundRepeat = "no-repeat";
+    }
+  } catch (erro) {
+    console.warn("Não foi possível carregar o papel de parede salvo.", erro);
+  }
+}
+aplicarPapelDeParede();
+
 // Relógio e data
 function updateClock() {
   const now = new Date();
@@ -236,8 +254,19 @@ function updateEmptyPage() {
   }
 }
 
+<<<<<<< HEAD
 function saveAppOrder() {
   const order = appGrids.map(grid => [...grid.querySelectorAll(".app-button")].map(app => app.dataset.open));
+=======
+function getAppKey(app) {
+  return app.dataset.appId || app.dataset.open || app.getAttribute("href");
+}
+
+function saveAppOrder() {
+  const order = appGrids.map(grid =>
+    [...grid.querySelectorAll(".app-button")].map(getAppKey).filter(Boolean)
+  );
+>>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
   localStorage.setItem(APP_ORDER_KEY, JSON.stringify(order));
   updateEmptyPage();
 }
@@ -245,6 +274,7 @@ function saveAppOrder() {
 function restoreAppOrder() {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(APP_ORDER_KEY)); } catch {}
+<<<<<<< HEAD
   const apps = new Map([...document.querySelectorAll(".app-button[data-open]")].map(app => [app.dataset.open, app]));
   if (Array.isArray(saved)) {
     saved.forEach((page, index) => {
@@ -253,11 +283,32 @@ function restoreAppOrder() {
         if (apps.has(name)) {
           appGrids[index].appendChild(apps.get(name));
           apps.delete(name);
+=======
+  const apps = new Map(
+    [...document.querySelectorAll(".home-page .app-button")]
+      .map(app => [getAppKey(app), app])
+      .filter(([key]) => Boolean(key))
+  );
+
+  if (Array.isArray(saved)) {
+    saved.forEach((page, index) => {
+      if (!appGrids[index] || !Array.isArray(page)) return;
+      page.forEach(key => {
+        if (apps.has(key)) {
+          appGrids[index].appendChild(apps.get(key));
+          apps.delete(key);
+>>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
         }
       });
     });
   }
+<<<<<<< HEAD
   apps.forEach(app => appGrids[0].appendChild(app));
+=======
+
+  // Apps novos ou antigos que ainda não aparecem no histórico ficam
+  // na página em que já estão no HTML, sem serem jogados para a primeira.
+>>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
   updateEmptyPage();
   saveAppOrder();
 }
@@ -291,7 +342,11 @@ function startAppHold(event) {
   }, 420);
 }
 
+<<<<<<< HEAD
 document.querySelectorAll(".app-button[data-open]").forEach(app => {
+=======
+document.querySelectorAll(".home-page .app-button").forEach(app => {
+>>>>>>> 76dc682b1bdf13c584fefae072a1b5f34e9cf799
   app.addEventListener("pointerdown", startAppHold);
   app.addEventListener("pointermove", event => {
     if (pendingAppHold?.app === app &&
