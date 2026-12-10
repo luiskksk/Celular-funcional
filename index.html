@@ -15,26 +15,40 @@
     </div>
 
     <section id="home-screen" class="screen home-screen">
-      <div class="home-heading">
-        <p id="home-date"></p>
-        <h1>Meu celular</h1>
-        <span>O que vamos fazer hoje?</span>
+      <div class="home-pages" id="home-pages">
+        <div class="home-page">
+          <div class="home-heading">
+            <p id="home-date"></p>
+            <h1>Meu celular</h1>
+            <span>O que vamos fazer hoje?</span>
+          </div>
+          <div class="app-grid">
+            <button class="app-button" data-open="calculator">
+              <span class="app-icon calculator-icon">＋</span>
+              <span>Calculadora</span>
+            </button>
+            <button class="app-button" data-open="messages">
+              <span class="app-icon messages-icon">✉</span>
+              <span>Mensagens</span>
+            </button>
+            <button class="app-button" data-open="snake">
+              <span class="app-icon snake-app-icon">🐍</span>
+              <span>Cobrinha</span>
+            </button>
+          </div>
+          <div class="home-footer">Seu celular, do seu jeito.</div>
+        </div>
+        <div class="home-page second-home-page">
+          <div class="second-page-message">
+            <span>＋</span>
+            <h2>Segunda tela</h2>
+            <p>Espaço livre para organizar novos aplicativos.</p>
+          </div>
+        </div>
       </div>
-      <div class="app-grid">
-        <button class="app-button" data-open="calculator">
-          <span class="app-icon calculator-icon">＋</span>
-          <span>Calculadora</span>
-        </button>
-        <button class="app-button" data-open="messages">
-          <span class="app-icon messages-icon">✉</span>
-          <span>Mensagens</span>
-        </button>
-        <button class="app-button" data-open="snake">
-          <span class="app-icon snake-app-icon">🐍</span>
-          <span>Cobrinha</span>
-        </button>
+      <div class="home-page-indicator" aria-label="Página inicial">
+        <span class="active"></span><span></span>
       </div>
-      <div class="home-footer">Seu celular, do seu jeito.</div>
     </section>
 
     <section id="calculator-screen" class="screen app-screen hidden">
