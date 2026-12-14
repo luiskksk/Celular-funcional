@@ -246,19 +246,29 @@ let pendingAppHold = null;
 let appDrag = null;
 let suppressAppClick = false;
 
+function getGridApps(grid) {
+  return [...grid.children].filter(item => item.matches(".app-button"));
+}
+
 function getAppKey(app) {
-  return app.dataset.appId || app.dataset.open || app.getAttribute("href");
+  return app.dataset.appId || app.dataset.open || app.getAttribute("href") || app.textContent.trim();
+}
+
+function normalizeApps() {
+  appGrids.forEach(grid => {
+    [...grid.children].forEach(app => app.classList.add("app-button"));
+  });
 }
 
 function updateEmptyPage() {
   if (secondPageEmpty && appGrids[1]) {
-    secondPageEmpty.hidden = !!appGrids[1].querySelector(".app-button");
+    secondPageEmpty.hidden = getGridApps(appGrids[1]).length > 0;
   }
 }
 
 function saveAppOrder() {
   const order = appGrids.map(grid =>
-    [...grid.querySelectorAll(".app-button")].map(getAppKey).filter(Boolean)
+    getGridApps(grid).map(getAppKey).filter(Boolean)
   );
   localStorage.setItem(APP_ORDER_KEY, JSON.stringify(order));
   updateEmptyPage();
@@ -272,8 +282,9 @@ function restoreAppOrder() {
     saved = null;
   }
 
+  normalizeApps();
   const apps = new Map(
-    [...document.querySelectorAll(".home-page .app-button")]
+    appGrids.flatMap(grid => getGridApps(grid))
       .map(app => [getAppKey(app), app])
       .filter(([key]) => Boolean(key))
   );
@@ -291,7 +302,6 @@ function restoreAppOrder() {
     });
   }
 
-  // Aplicativos que ainda não estavam salvos permanecem na página do HTML.
   updateEmptyPage();
   saveAppOrder();
 }
@@ -303,17 +313,18 @@ function clearAppHold() {
 }
 
 function startAppHold(event) {
-  if (event.button !== undefined && event.button !== 0) return;
+  const app = event.target.closest(".app-button");
+  if (!app || !app.closest(".app-grid") || event.button !== 0) return;
+  if (event.target.closest("input, textarea, select")) return;
 
-  const app = event.currentTarget;
   clearAppHold();
-
   pendingAppHold = {
     app,
-    pointerId: event.pointerId
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY
   };
 
-  // Mantém o acompanhamento do dedo/mouse mesmo quando sai do ícone.
   try {
     app.setPointerCapture(event.pointerId);
   } catch {}
@@ -334,21 +345,24 @@ function startAppHold(event) {
     });
 
     document.body.appendChild(ghost);
-    appDrag = { app, ghost };
+    appDrag = { app, ghost, pointerId: event.pointerId };
     app.classList.add("is-being-dragged");
     homeScreen.classList.add("is-editing");
     clearAppHold();
   }, 420);
 }
 
-document.querySelectorAll(".home-page .app-button").forEach(app => {
-  app.addEventListener("pointerdown", startAppHold);
-  app.addEventListener("pointerup", clearAppHold);
-  app.addEventListener("pointercancel", clearAppHold);
-});
+// Delegação: funciona para todos os apps das duas páginas, inclusive os adicionados depois.
+homeScreen.addEventListener("pointerdown", startAppHold);
 
 function moveDraggedApp(event) {
-  if (!appDrag) return;
+  if (pendingAppHold && !appDrag && event.pointerId === pendingAppHold.pointerId) {
+    const dx = event.clientX - pendingAppHold.startX;
+    const dy = event.clientY - pendingAppHold.startY;
+    if (Math.hypot(dx, dy) > 18) clearAppHold();
+  }
+
+  if (!appDrag || event.pointerId !== appDrag.pointerId) return;
 
   const { app, ghost } = appDrag;
   ghost.style.left = event.clientX + "px";
@@ -362,13 +376,12 @@ function moveDraggedApp(event) {
   const grid = under?.closest(".app-grid");
   if (!grid || !appGrids.includes(grid)) return;
 
-  const others = [...grid.querySelectorAll(".app-button")].filter(item => item !== app);
+  const others = getGridApps(grid).filter(item => item !== app);
   const target = others.find(item => {
     const rect = item.getBoundingClientRect();
-    const middleY = rect.top + rect.height / 2;
-    const middleX = rect.left + rect.width / 2;
-    return event.clientY < middleY ||
-      (Math.abs(event.clientY - middleY) < rect.height / 2 && event.clientX < middleX);
+    return event.clientY < rect.top + rect.height / 2 ||
+      (Math.abs(event.clientY - (rect.top + rect.height / 2)) < rect.height / 2 &&
+       event.clientX < rect.left + rect.width / 2);
   });
 
   if (target) grid.insertBefore(app, target);
@@ -379,9 +392,9 @@ function moveDraggedApp(event) {
 
 document.addEventListener("pointermove", moveDraggedApp);
 
-function finishAppDrag() {
-  clearAppHold();
-  if (!appDrag) return;
+function finishAppDrag(event) {
+  if (pendingAppHold && (!event || event.pointerId === pendingAppHold.pointerId)) clearAppHold();
+  if (!appDrag || (event && event.pointerId !== appDrag.pointerId)) return;
 
   appDrag.app.classList.remove("is-being-dragged");
   appDrag.ghost.remove();
@@ -394,7 +407,7 @@ function finishAppDrag() {
   suppressAppClick = true;
   setTimeout(() => {
     suppressAppClick = false;
-  }, 180);
+  }, 250);
 }
 
 document.addEventListener("pointerup", finishAppDrag);
@@ -407,4 +420,10 @@ document.addEventListener("click", event => {
   }
 }, true);
 
-restoreAppOrder();
+// Apps que forem inseridos dinamicamente também entram no sistema de organização.
+const appGridObserver = new MutationObserver(() => {
+  normalizeApps();
+  updateEmptyPage();
+});
+appGrids.forEach(grid => appGridObserver.observe(grid, { childList: true }));
+
