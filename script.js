@@ -310,9 +310,13 @@ function startAppHold(event) {
 
   pendingAppHold = {
     app,
-    x: event.clientX,
-    y: event.clientY
+    pointerId: event.pointerId
   };
+
+  // Mantém o acompanhamento do dedo/mouse mesmo quando sai do ícone.
+  try {
+    app.setPointerCapture(event.pointerId);
+  } catch {}
 
   appHoldTimer = setTimeout(() => {
     if (!pendingAppHold || pendingAppHold.app !== app) return;
@@ -322,11 +326,11 @@ function startAppHold(event) {
     ghost.classList.add("app-drag-ghost");
     Object.assign(ghost.style, {
       position: "fixed",
-      left: rect.left + "px",
-      top: rect.top + "px",
+      left: (rect.left + rect.width / 2) + "px",
+      top: (rect.top + rect.height / 2) + "px",
       width: rect.width + "px",
       pointerEvents: "none",
-      zIndex: "9999"
+      zIndex: "99999"
     });
 
     document.body.appendChild(ghost);
@@ -339,19 +343,6 @@ function startAppHold(event) {
 
 document.querySelectorAll(".home-page .app-button").forEach(app => {
   app.addEventListener("pointerdown", startAppHold);
-
-  app.addEventListener("pointermove", event => {
-    if (
-      pendingAppHold?.app === app &&
-      Math.hypot(
-        event.clientX - pendingAppHold.x,
-        event.clientY - pendingAppHold.y
-      ) > 10
-    ) {
-      clearAppHold();
-    }
-  });
-
   app.addEventListener("pointerup", clearAppHold);
   app.addEventListener("pointercancel", clearAppHold);
 });
