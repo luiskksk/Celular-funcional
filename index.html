@@ -122,20 +122,23 @@
       </div>
     </section>
 
-<section id="settings-screen" class="screen app-screen settings-screen hidden"><header class="app-header"><button class="back-button" data-home aria-label="Voltar">‹</button><h2>Ajustes</h2></header><div class="settings-content">
-<div class="settings-profile"><span class="settings-avatar">👤</span><div><strong>Meu celular</strong><small>Personalize seu aparelho</small></div></div>
-<p class="settings-label">CONECTIVIDADE E APARÊNCIA</p><div class="settings-card">
-<label class="setting-row"><span>📶 Wi-Fi<small id="wifi-status">Conectado</small></span><input type="checkbox" id="wifi-toggle" checked></label>
-<label class="setting-row"><span>ᛒ Bluetooth<small id="bluetooth-status">Ativado</small></span><input type="checkbox" id="bluetooth-toggle" checked></label>
-<label class="setting-row"><span>✈️ Modo avião<small>Desativa conexões</small></span><input type="checkbox" id="airplane-toggle"></label>
-<label class="setting-row"><span>🌙 Modo escuro<small>Altera a aparência</small></span><input type="checkbox" id="dark-toggle"></label></div>
-<p class="settings-label">TELA</p><div class="settings-card"><label class="brightness-setting">☀️ Brilho <input id="brightness-setting" type="range" min="55" max="120" value="100"></label><div class="setting-row"><span>Armazenamento<small>Dados salvos neste navegador</small></span><strong id="storage-usage">Calculando...</strong></div></div><p class="settings-footnote">As preferências ficam salvas neste dispositivo.</p></div></section>
-<section class="control-shade hidden" id="control-shade" aria-label="Central de controle"><div class="shade-handle"></div><div class="shade-top"><div><span id="shade-date">Hoje</span><h2 id="shade-clock">12:00</h2></div><button id="shade-close" aria-label="Fechar">✕</button></div>
-<div class="quick-grid">
-<button class="quick-tile active" data-quick="wifi"><span>📶</span><strong>Wi-Fi</strong><small>Conectado</small></button><button class="quick-tile active" data-quick="bluetooth"><span>ᛒ</span><strong>Bluetooth</strong><small>Ativado</small></button>
-<button class="quick-tile" data-quick="airplane"><span>✈️</span><strong>Modo avião</strong><small>Desativado</small></button><button class="quick-tile" data-quick="dark"><span>🌙</span><strong>Modo escuro</strong><small>Desativado</small></button>
-<button class="quick-tile" data-quick="flashlight"><span>🔦</span><strong>Lanterna</strong><small>Desativada</small></button><button class="quick-tile" data-quick="battery"><span>🔋</span><strong>Economia</strong><small>Desativada</small></button></div>
-<label class="shade-brightness">☀️ <input id="shade-brightness" type="range" min="55" max="120" value="100"> ☀️</label><div class="shade-bottom"><span>Central de controle</span><button id="shade-settings">⚙ Ajustes</button></div></section>
+
+<section id="settings-screen" class="screen app-screen settings-screen hidden">
+<header class="app-header"><button class="back-button" data-home aria-label="Voltar">‹</button><h2>Ajustes</h2></header>
+<div class="settings-content">
+<div class="settings-profile"><span class="settings-avatar">📱</span><div><strong>Meu celular</strong><small>Personalize sua experiência</small></div></div>
+<p class="settings-label">APARÊNCIA</p><div class="settings-card">
+<label class="setting-row"><span>🌙 Modo escuro<small>Altera as cores da interface</small></span><input type="checkbox" id="dark-toggle"></label>
+<label class="brightness-setting">☀️ Brilho da tela <input id="brightness-setting" type="range" min="55" max="120" value="100"><strong id="brightness-value">100%</strong></label></div>
+<p class="settings-label">ARMAZENAMENTO</p><div class="settings-card storage-card">
+<div class="storage-heading"><span>💾 Dados salvos neste navegador</span><strong id="storage-usage">Calculando...</strong></div><div class="storage-track"><span id="storage-fill"></span></div>
+<p>Mensagens e organização dos aplicativos ficam salvas neste navegador.</p><button id="clear-chat-data" class="settings-action">Apagar histórico de mensagens</button></div>
+<p class="settings-footnote">As configurações são aplicadas neste aparelho.</p></div></section>
+<section class="control-shade hidden" id="control-shade" aria-label="Controles rápidos">
+<div class="shade-handle"></div><div class="shade-top"><div><span>CONTROLES RÁPIDOS</span><h2 id="shade-clock">12:00</h2></div><button id="shade-close" aria-label="Fechar">✕</button></div>
+<div class="quick-grid quick-grid-simple"><button class="quick-tile" id="quick-dark"><span>🌙</span><strong>Modo escuro</strong><small>Alternar aparência</small></button></div>
+<label class="shade-brightness">☀️ <input id="shade-brightness" type="range" min="55" max="120" value="100"> <span id="shade-brightness-value">100%</span></label>
+<div class="shade-bottom"><span>Controles deste celular</span><button id="shade-settings">⚙ Ajustes</button></div></section>
 <div class="navigation-bar"><span></span></div>
   </main>
   <script src="script.js"></script>
