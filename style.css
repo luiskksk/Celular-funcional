@@ -469,3 +469,37 @@ body {
 .settings-icon{background:linear-gradient(145deg,#d8e3f3,#8297b8)}
 .phone.phone-dark .app-screen{background:#111827;color:#f8fafc}.phone.phone-dark .app-header,.phone.phone-dark .settings-card,.phone.phone-dark .settings-profile{background:#1f2937;color:#f8fafc;border-color:#374151}
 .phone.phone-dark .setting-row{border-color:#374151}.phone.phone-dark .setting-row small,.phone.phone-dark .settings-profile small{color:#9ca3af}
+
+/* Ajustes simplificados: somente recursos realmente funcionais */
+.settings-content{padding:18px 16px 30px;overflow-y:auto;height:calc(100% - 60px)}
+.settings-profile{display:flex;align-items:center;gap:13px;padding:16px;margin-bottom:20px;border-radius:18px;background:#fff;color:#172033;box-shadow:0 5px 18px #0f172a0a}
+.settings-avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e0eaff;font-size:24px}
+.settings-profile strong,.settings-profile small{display:block}.settings-profile small{margin-top:4px;color:#64748b;font-size:11px}
+.settings-label{margin:18px 4px 9px;color:#8290a8;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.settings-card{padding:5px 14px;border-radius:17px;background:#fff;color:#172033;box-shadow:0 4px 15px #0f172a0a}
+.setting-row{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.setting-row span{display:flex;flex-direction:column;gap:5px}.setting-row small{color:#94a3b8;font-size:10px}.setting-row input{width:40px;height:22px;accent-color:#397cf6}
+.brightness-setting{display:flex;align-items:center;gap:10px;min-height:60px;font-size:12px}.brightness-setting input,.shade-brightness input{flex:1;min-width:40px;accent-color:#4d91f7}
+.brightness-setting strong{font-size:11px;color:#64748b;min-width:34px;text-align:right}
+.storage-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;font-size:11px}
+.storage-heading strong{color:#64748b;font-size:11px}.storage-track{height:7px;overflow:hidden;border-radius:9px;background:#e2e8f0}
+.storage-track span{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .25s}
+.storage-card p{margin:10px 0;color:#8190a5;font-size:10px;line-height:1.5}
+.settings-action{width:100%;margin:8px 0 5px;padding:11px;border:0;border-radius:11px;background:#eef4ff;color:#2563eb;font-size:11px;font-weight:800;cursor:pointer}
+.settings-footnote{margin:17px 5px;color:#94a3b8;font-size:10px;text-align:center}
+.control-shade{position:absolute;z-index:100000;inset:0;padding:22px 18px;background:linear-gradient(155deg,#101827f7,#172b49f5);color:white;backdrop-filter:blur(22px);overflow:auto}
+.control-shade.hidden{display:none!important}.shade-handle{width:38px;height:4px;border-radius:9px;background:#ffffff66;margin:0 auto 25px}
+.shade-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:25px}.shade-top span{color:#b8c6dc;font-size:9px;letter-spacing:1.5px;font-weight:800}
+.shade-top h2{margin-top:7px;font-size:42px;letter-spacing:-2px}.shade-top button{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff20;color:white;font-size:15px}
+.quick-grid-simple{display:block}.quick-grid-simple .quick-tile{width:100%;min-height:75px}
+.quick-tile{padding:14px;border:1px solid #ffffff18;border-radius:17px;background:#ffffff12;color:white;text-align:left;display:grid;grid-template-columns:30px 1fr;align-content:center;column-gap:8px}
+.quick-tile.active{background:#b9d7ff;color:#14243b;border-color:#d9e9ff}.quick-tile>span{grid-row:span 2;font-size:21px;align-self:center}
+.quick-tile strong{font-size:12px}.quick-tile small{margin-top:4px;font-size:9px;opacity:.7}
+.shade-brightness{display:flex;align-items:center;gap:10px;margin-top:15px;padding:15px;border-radius:16px;background:#ffffff17;font-size:14px}
+.shade-brightness span{font-size:10px;min-width:34px;text-align:right}
+.shade-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:#b8c6dc;font-size:10px}
+.shade-bottom button{border:0;border-radius:18px;padding:9px 12px;background:#ffffff20;color:white;font-size:11px}
+.phone.phone-dark .app-screen,.phone.phone-dark .settings-screen{background:#111827;color:#f8fafc}
+.phone.phone-dark .app-header,.phone.phone-dark .settings-card,.phone.phone-dark .settings-profile{background:#1f2937;color:#f8fafc;border-color:#374151}
+.phone.phone-dark .setting-row small,.phone.phone-dark .settings-profile small,.phone.phone-dark .storage-heading strong{color:#9ca3af}
+.phone.phone-dark .storage-track{background:#374151}.phone.phone-dark .settings-action{background:#263a5c;color:#9bc3ff}
