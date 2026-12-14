@@ -426,4 +426,4 @@ const appGridObserver = new MutationObserver(() => {
   updateEmptyPage();
 });
 appGrids.forEach(grid => appGridObserver.observe(grid, { childList: true }));
-
+restoreAppOrder();
