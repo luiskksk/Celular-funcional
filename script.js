@@ -1,9 +1,7 @@
 const screens = {
   home: document.getElementById("home-screen"),
   calculator: document.getElementById("calculator-screen"),
-  messages: document.getElementById("messages-screen"),
-  snake: document.getElementById("snake-screen"),
-  dogpacman: document.getElementById("dogpacman-screen")
+  messages: document.getElementById("messages-screen")
 };
 
 function openScreen(name) {
