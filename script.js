@@ -438,3 +438,34 @@ const appGridObserver = new MutationObserver(() => {
 });
 appGrids.forEach(grid => appGridObserver.observe(grid, { childList: true }));
 restoreAppOrder();
+
+ 
+// Central de controle e ajustes do aparelho.
+const controlShade=document.getElementById("control-shade");
+const quickStates={wifi:true,bluetooth:true,airplane:false,dark:false,flashlight:false,battery:false};
+const quickLabels={wifi:["Conectado","Desativado"],bluetooth:["Ativado","Desativado"],airplane:["Ativado","Desativado"],dark:["Ativado","Desativado"],flashlight:["Ativada","Desativada"],battery:["Ativada","Desativada"]};
+function applyQuickState(key,value){
+ quickStates[key]=value;const tile=document.querySelector('[data-quick="'+key+'"]');
+ if(tile){tile.classList.toggle("active",value);tile.querySelector("small").textContent=quickLabels[key][value?0:1];}
+ const ids={wifi:"wifi-toggle",bluetooth:"bluetooth-toggle",airplane:"airplane-toggle",dark:"dark-toggle"};if(ids[key])document.getElementById(ids[key]).checked=value;
+ if(key==="airplane"&&value){applyQuickState("wifi",false);applyQuickState("bluetooth",false);}
+ if((key==="wifi"||key==="bluetooth")&&value&&quickStates.airplane)applyQuickState("airplane",false);
+ if(key==="dark")document.querySelector(".phone").classList.toggle("phone-dark",value);
+ if(key==="wifi")document.getElementById("wifi-status").textContent=value?"Conectado":"Desativado";
+ if(key==="bluetooth")document.getElementById("bluetooth-status").textContent=value?"Ativado":"Desativado";
+ localStorage.setItem("phone-quick-"+key,String(value));
+}
+Object.keys(quickStates).forEach(key=>{const v=localStorage.getItem("phone-quick-"+key);if(v!==null)quickStates[key]=v==="true";});
+Object.keys(quickStates).forEach(key=>applyQuickState(key,quickStates[key]));
+function openControlShade(){controlShade.classList.remove("hidden");document.getElementById("shade-clock").textContent=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});document.getElementById("shade-date").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});}
+document.getElementById("control-center-open").addEventListener("click",openControlShade);
+document.getElementById("shade-close").addEventListener("click",()=>controlShade.classList.add("hidden"));
+document.getElementById("shade-settings").addEventListener("click",()=>{controlShade.classList.add("hidden");openScreen("settings");});
+document.querySelectorAll("[data-quick]").forEach(tile=>tile.addEventListener("click",()=>applyQuickState(tile.dataset.quick,!quickStates[tile.dataset.quick])));
+const toggleIds={wifi:"wifi-toggle",bluetooth:"bluetooth-toggle",airplane:"airplane-toggle",dark:"dark-toggle"};
+Object.keys(toggleIds).forEach(key=>document.getElementById(toggleIds[key]).addEventListener("change",e=>applyQuickState(key,e.target.checked)));
+function applyBrightness(value){document.querySelector(".phone").style.setProperty("--screen-brightness",Number(value)/100);document.getElementById("brightness-setting").value=value;document.getElementById("shade-brightness").value=value;localStorage.setItem("phone-brightness",value);}
+document.getElementById("brightness-setting").addEventListener("input",e=>applyBrightness(e.target.value));
+document.getElementById("shade-brightness").addEventListener("input",e=>applyBrightness(e.target.value));
+applyBrightness(localStorage.getItem("phone-brightness")||100);
+document.getElementById("storage-usage").textContent=(()=>{let n=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(k.length+localStorage.getItem(k).length)*2;}return(n/1024).toFixed(1)+" KB";})();
