@@ -9,10 +9,7 @@
 </head>
 <body>
   <main class="phone">
-    <div class="status-bar">
-      <span id="status-time">12:00</span>
-      <span>● ● ● ▰</span>
-    </div>
+    <div class="status-bar"><span id="status-time">12:00</span><button class="status-actions" id="control-center-open" aria-label="Abrir central de controle">● ● ● ▰</button></div>
 
     <section id="home-screen" class="screen home-screen">
       <div class="home-pages" id="home-pages">
@@ -27,7 +24,8 @@
               <span class="app-icon calculator-icon">＋</span>
               <span>Calculadora</span>
             </button>
-            <button class="app-button" data-open="messages">
+            <button class="app-button" data-open="settings"><span class="app-icon settings-icon">⚙️</span><span>Ajustes</span></button>
+<button class="app-button" data-open="messages">
               <span class="app-icon messages-icon">✉</span>
               <span>Mensagens</span>
             </button>
@@ -123,6 +121,21 @@
         </div>
       </div>
     </section>
+
+<section id="settings-screen" class="screen app-screen settings-screen hidden"><header class="app-header"><button class="back-button" data-home aria-label="Voltar">‹</button><h2>Ajustes</h2></header><div class="settings-content">
+<div class="settings-profile"><span class="settings-avatar">👤</span><div><strong>Meu celular</strong><small>Personalize seu aparelho</small></div></div>
+<p class="settings-label">CONECTIVIDADE E APARÊNCIA</p><div class="settings-card">
+<label class="setting-row"><span>📶 Wi-Fi<small id="wifi-status">Conectado</small></span><input type="checkbox" id="wifi-toggle" checked></label>
+<label class="setting-row"><span>ᛒ Bluetooth<small id="bluetooth-status">Ativado</small></span><input type="checkbox" id="bluetooth-toggle" checked></label>
+<label class="setting-row"><span>✈️ Modo avião<small>Desativa conexões</small></span><input type="checkbox" id="airplane-toggle"></label>
+<label class="setting-row"><span>🌙 Modo escuro<small>Altera a aparência</small></span><input type="checkbox" id="dark-toggle"></label></div>
+<p class="settings-label">TELA</p><div class="settings-card"><label class="brightness-setting">☀️ Brilho <input id="brightness-setting" type="range" min="55" max="120" value="100"></label><div class="setting-row"><span>Armazenamento<small>Dados salvos neste navegador</small></span><strong id="storage-usage">Calculando...</strong></div></div><p class="settings-footnote">As preferências ficam salvas neste dispositivo.</p></div></section>
+<section class="control-shade hidden" id="control-shade" aria-label="Central de controle"><div class="shade-handle"></div><div class="shade-top"><div><span id="shade-date">Hoje</span><h2 id="shade-clock">12:00</h2></div><button id="shade-close" aria-label="Fechar">✕</button></div>
+<div class="quick-grid">
+<button class="quick-tile active" data-quick="wifi"><span>📶</span><strong>Wi-Fi</strong><small>Conectado</small></button><button class="quick-tile active" data-quick="bluetooth"><span>ᛒ</span><strong>Bluetooth</strong><small>Ativado</small></button>
+<button class="quick-tile" data-quick="airplane"><span>✈️</span><strong>Modo avião</strong><small>Desativado</small></button><button class="quick-tile" data-quick="dark"><span>🌙</span><strong>Modo escuro</strong><small>Desativado</small></button>
+<button class="quick-tile" data-quick="flashlight"><span>🔦</span><strong>Lanterna</strong><small>Desativada</small></button><button class="quick-tile" data-quick="battery"><span>🔋</span><strong>Economia</strong><small>Desativada</small></button></div>
+<label class="shade-brightness">☀️ <input id="shade-brightness" type="range" min="55" max="120" value="100"> ☀️</label><div class="shade-bottom"><span>Central de controle</span><button id="shade-settings">⚙ Ajustes</button></div></section>
 <div class="navigation-bar"><span></span></div>
   </main>
   <script src="script.js"></script>
