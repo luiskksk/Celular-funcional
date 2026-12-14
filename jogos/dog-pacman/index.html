@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152c">
+  <title>Dog Pac-Man</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <main class="phone">
+    <div class="status-bar"><span>ARCADE</span><span>● ● ● ▰</span></div>
+    <section id="dogpacman-screen" class="screen dogpacman-screen">
+      <header class="dogpacman-header">
+        <a class="back-button" href="../index.html" aria-label="Voltar" style="text-decoration:none">‹</a>
+        <div><span class="dog-eyebrow">DOG ARCADE</span><h2>Dog Pac-Man</h2></div>
+        <span class="dogpacman-badge">🐾</span>
+      </header>
+      <div class="dogpacman-content">
+        <div class="dog-hero"><span>🐶</span><div><strong>Missão do Totó</strong><small>Encontre todos os ossinhos e fuja dos gatos!</small></div></div>
+        <div class="dogpacman-stats">
+          <div><span>PONTUAÇÃO</span><strong id="dog-score">000</strong></div>
+          <div><span>OSSINHOS</span><strong id="dog-bones">0/0</strong></div>
+          <div><span>FASE</span><strong id="dog-level">01</strong></div>
+        </div>
+        <div class="dog-board-shell">
+          <canvas id="dog-canvas" width="300" height="340" aria-label="Labirinto do Dog Pac-Man"></canvas>
+          <div class="dog-overlay" id="dog-overlay">
+            <div class="dog-overlay-card">
+              <span id="dog-overlay-emoji">🐶</span>
+              <p class="dog-overlay-kicker">AVENTURA CANINA</p>
+              <h3 id="dog-overlay-title">Bora, Totó!</h3>
+              <p id="dog-overlay-text">Pegue os ossinhos brilhantes e não deixe os gatos encostarem em você.</p>
+              <button id="dog-start">COMEÇAR JOGO <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="dog-control-area">
+          <div class="dog-controls">
+            <button data-dog-dir="up" aria-label="Cima">▲</button>
+            <div><button data-dog-dir="left" aria-label="Esquerda">◀</button><button data-dog-dir="down" aria-label="Baixo">▼</button><button data-dog-dir="right" aria-label="Direita">▶</button></div>
+          </div>
+          <p>Use as setas, WASD ou os botões para jogar.</p>
+        </div>
+      </div>
+    </section>
+    <div class="navigation-bar"><span></span></div>
+  </main>
+  <script src="dog-pacman.js"></script>
+</body>
+</html>
