@@ -317,7 +317,11 @@ function startAppHold(event) {
   if (!app || !app.closest(".app-grid") || event.button !== 0) return;
   if (event.target.closest("input, textarea, select")) return;
 
+  // Impede o navegador de iniciar o arrasto nativo de links/imagens.
+  event.preventDefault();
+  app.setAttribute("draggable", "false");
   clearAppHold();
+
   pendingAppHold = {
     app,
     pointerId: event.pointerId,
@@ -334,6 +338,7 @@ function startAppHold(event) {
 
     const rect = app.getBoundingClientRect();
     const ghost = app.cloneNode(true);
+    ghost.setAttribute("draggable", "false");
     ghost.classList.add("app-drag-ghost");
     Object.assign(ghost.style, {
       position: "fixed",
@@ -354,6 +359,12 @@ function startAppHold(event) {
 
 // Delegação: funciona para todos os apps das duas páginas, inclusive os adicionados depois.
 homeScreen.addEventListener("pointerdown", startAppHold);
+document.querySelectorAll(".home-page .app-button").forEach(app => {
+  app.setAttribute("draggable", "false");
+});
+homeScreen.addEventListener("dragstart", event => {
+  if (event.target.closest(".app-button")) event.preventDefault();
+});
 
 function moveDraggedApp(event) {
   if (pendingAppHold && !appDrag && event.pointerId === pendingAppHold.pointerId) {
